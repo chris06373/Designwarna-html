@@ -2,66 +2,82 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mewarnai Superhero Anak</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Studio Mewarnai Anak (72 Warna &amp; 6 Kategori)</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f1f5f9;
       --panel: #ffffff;
-      --border: #dfe4ee;
-      --text: #1e293b;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #475569;
       --accent: #2563eb;
+      --save: #0f766e;
+      --danger: #b91c1c;
     }
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 0;
+      min-height: 100dvh;
       background: var(--bg);
       color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .app {
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
     }
 
     header {
       background: var(--panel);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
     .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
+      font-weight: 800;
+      font-size: clamp(0.98rem, 2.2vw, 1.15rem);
       display: flex;
       align-items: center;
       gap: 8px;
+      white-space: nowrap;
     }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
+      flex: 1;
+      justify-content: flex-end;
     }
 
     select, button, label.btn {
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-size: 0.9rem;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 0.85rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      min-height: 36px;
+      touch-action: manipulation;
     }
 
     button.active {
@@ -71,15 +87,15 @@
     }
 
     button.primary {
-      background: #0f766e;
+      background: var(--save);
       color: #fff;
-      border-color: #0f766e;
-      font-weight: 600;
+      border-color: var(--save);
+      font-weight: 700;
     }
 
     button.danger {
       background: #fef2f2;
-      color: #b91c1c;
+      color: var(--danger);
       border-color: #fecaca;
     }
 
@@ -87,27 +103,61 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       background: var(--bg);
-      padding: 5px 9px;
-      border-radius: 8px;
+      padding: 4px 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
+      min-height: 36px;
     }
 
+    .size-control input[type="range"] {
+      width: 72px;
+    }
+
+    /* Desktop / Komputer (>= 1024px) */
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 310px;
-      gap: 14px;
-      padding: 14px;
-      max-width: 1400px;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 12px;
+      padding: 12px;
+      max-width: 1520px;
       width: 100%;
       margin: 0 auto;
+      align-items: start;
     }
 
-    @media (max-width: 960px) {
+    /* Tablet (700px - 1023px) */
+    @media (max-width: 1023px) {
       .workspace {
         grid-template-columns: 1fr;
+        padding: 10px;
+      }
+      .palette-card {
+        position: static;
+      }
+    }
+
+    /* HP (< 700px) */
+    @media (max-width: 699px) {
+      header {
+        padding: 8px 10px;
+      }
+      .toolbar {
+        justify-content: flex-start;
+      }
+      select {
+        max-width: 100%;
+        flex: 1 1 155px;
+      }
+      .workspace {
+        padding: 8px;
+        gap: 8px;
+      }
+      .palette-grid {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 4px;
       }
     }
 
@@ -115,19 +165,17 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      min-height: 520px;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
 
     .canvas-wrap {
       position: relative;
       width: 100%;
-      max-width: 720px;
+      max-width: 960px;
       aspect-ratio: 4 / 3;
       border: 2px solid #cbd5e1;
       border-radius: 10px;
@@ -156,6 +204,8 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      position: sticky;
+      top: 66px;
     }
 
     .palette-header {
@@ -163,19 +213,19 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .active-swatch {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
+      gap: 7px;
+      font-size: 0.82rem;
     }
 
     .active-dot {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 6px;
       border: 2px solid #0f172a;
     }
@@ -186,12 +236,19 @@
       gap: 5px;
     }
 
+    @media (min-width: 700px) and (max-width: 1023px) {
+      .palette-grid {
+        grid-template-columns: repeat(12, 1fr);
+      }
+    }
+
     .swatch {
       aspect-ratio: 1 / 1;
       border-radius: 6px;
       border: 1px solid rgba(15, 23, 42, 0.22);
       cursor: pointer;
       padding: 0;
+      min-height: 0;
     }
 
     .swatch.selected {
@@ -201,74 +258,84 @@
       z-index: 2;
     }
 
-    .hint {
-      font-size: 0.8rem;
-      color: #475569;
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      max-width: 960px;
       margin-top: 8px;
-      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">🦸 Studio Mewarnai Superhero</div>
-    <div class="toolbar">
-      <select id="characterSelect" aria-label="Pilih karakter superhero">
-        <option value="captain">1. Kapten Bintang (Perisai &amp; Jubah)</option>
-        <option value="flash">2. Kilat Turbo (Lari Cepat &amp; Petir)</option>
-        <option value="robo">3. Guardian Baja (Robot Pelindung)</option>
-        <option value="nova">4. Pahlawan Angkasa (Topeng &amp; Sayap)</option>
-      </select>
+  <div class="app">
+    <header>
+      <div class="brand">🎨 Mewarnai Anak (72 Warna)</div>
+      <div class="toolbar">
+        <select id="categorySelect" aria-label="Pilih kategori">
+          <option value="superhero">🦸 Superhero</option>
+          <option value="hewan">🐾 Hewan</option>
+          <option value="tumbuhan">🌿 Tumbuhan</option>
+          <option value="bilangan">🔢 Bilangan Matematika</option>
+          <option value="bangunan">🏙️ Bangunan</option>
+          <option value="museum">🏛️ Museum</option>
+        </select>
 
-      <label class="btn" title="Unggah gambar polos PNG/JPG/SVG">
-        📁 Upload Gambar
-        <input id="uploadInput" type="file" accept="image/*" hidden />
-      </label>
+        <select id="itemSelect" aria-label="Pilih gambar"></select>
 
-      <button id="toolFill" class="active" type="button">🪣 Cat Tumpah</button>
-      <button id="toolBrush" type="button">🖌️ Kuas</button>
-      <button id="toolEraser" type="button">🧽 Hapus</button>
+        <label class="btn" title="Unggah gambar polos PNG/JPG/SVG">
+          📁 Upload
+          <input id="uploadInput" type="file" accept="image/*" hidden />
+        </label>
 
-      <div class="size-control">
-        <span>Tebal</span>
-        <input id="brushSize" type="range" min="4" max="42" value="14" />
-      </div>
+        <button id="toolFill" class="active" type="button">🪣 Cat</button>
+        <button id="toolBrush" type="button">🖌️ Kuas</button>
+        <button id="toolEraser" type="button">🧽 Hapus</button>
 
-      <button id="undoBtn" type="button">↩️ Undo</button>
-      <button id="redoBtn" type="button">↪️ Redo</button>
-      <button id="resetBtn" class="danger" type="button">🔄 Polos (Reset)</button>
-      <button id="saveBtn" class="primary" type="button">💾 Simpan PNG</button>
-    </div>
-  </header>
-
-  <main class="workspace">
-    <section class="canvas-card">
-      <div class="canvas-wrap" id="canvasWrap">
-        <canvas id="paintCanvas" width="960" height="720"></canvas>
-        <canvas id="outlineCanvas" width="960" height="720"></canvas>
-      </div>
-      <div class="hint">
-        Tips: Gunakan <strong>Cat Tumpah</strong> untuk mewarnai area tertutup sekali klik, atau <strong>Kuas</strong> untuk gradasi &amp; detail.
-      </div>
-    </section>
-
-    <aside class="palette-card">
-      <div class="palette-header">
-        <span>Palet 72 Warna</span>
-        <div class="active-swatch">
-          <span id="activeDot" class="active-dot"></span>
-          <span id="activeHex">#EF4444</span>
+        <div class="size-control">
+          <span>Tebal</span>
+          <input id="brushSize" type="range" min="4" max="44" value="14" />
         </div>
+
+        <button id="undoBtn" type="button">↩️ Undo</button>
+        <button id="redoBtn" type="button">↪️ Redo</button>
+        <button id="resetBtn" class="danger" type="button">🔄 Polos</button>
+        <button id="saveBtn" class="primary" type="button">💾 Simpan</button>
       </div>
+    </header>
 
-      <div id="paletteGrid" class="palette-grid" role="group" aria-label="72 pilihan warna"></div>
+    <main class="workspace">
+      <section class="canvas-card">
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="paintCanvas" width="960" height="720"></canvas>
+          <canvas id="outlineCanvas" width="960" height="720"></canvas>
+        </div>
+        <div class="meta-row">
+          <span id="activeTitle">Kategori: Superhero — 1. Kapten Bintang</span>
+          <span>Klik area untuk <strong>Cat</strong>, ganti warna kapan saja, lalu <strong>Simpan</strong> PNG.</span>
+        </div>
+      </section>
 
-      <label class="btn" style="justify-content: center;">
-        🎨 Warna Kustom
-        <input id="customColor" type="color" value="#ef4444" style="margin-left:6px;" />
-      </label>
-    </aside>
-  </main>
+      <aside class="palette-card">
+        <div class="palette-header">
+          <span>Palet 72 Warna</span>
+          <div class="active-swatch">
+            <span id="activeDot" class="active-dot"></span>
+            <span id="activeHex">#EF4444</span>
+          </div>
+        </div>
+        <div id="paletteGrid" class="palette-grid" role="group" aria-label="72 pilihan warna"></div>
+        <label class="btn" style="justify-content:center;">
+          🎨 Warna Kustom
+          <input id="customColor" type="color" value="#ef4444" style="margin-left:6px;" />
+        </label>
+      </aside>
+    </main>
+  </div>
 
   <script>
     const WIDTH = 960;
@@ -279,13 +346,15 @@
     const outlineCanvas = document.getElementById("outlineCanvas");
     const outlineCtx = outlineCanvas.getContext("2d", { willReadFrequently: true });
 
+    const categorySelect = document.getElementById("categorySelect");
+    const itemSelect = document.getElementById("itemSelect");
+    const activeTitle = document.getElementById("activeTitle");
+    const uploadInput = document.getElementById("uploadInput");
+    const brushSizeInput = document.getElementById("brushSize");
     const paletteGrid = document.getElementById("paletteGrid");
     const activeDot = document.getElementById("activeDot");
     const activeHex = document.getElementById("activeHex");
     const customColor = document.getElementById("customColor");
-    const characterSelect = document.getElementById("characterSelect");
-    const uploadInput = document.getElementById("uploadInput");
-    const brushSizeInput = document.getElementById("brushSize");
 
     const toolButtons = {
       fill: document.getElementById("toolFill"),
@@ -293,44 +362,368 @@
       eraser: document.getElementById("toolEraser")
     };
 
+    const S = 'fill="#ffffff" stroke="#111827" stroke-width="8"';
+    const S6 = 'fill="#ffffff" stroke="#111827" stroke-width="6"';
+
+    const CATALOG = {
+      superhero: [
+        {
+          id: "hero-1",
+          name: "1. Kapten Bintang",
+          svg: `
+            <path d="M350 300 Q480 275 610 300 L665 565 L575 565 L555 430 L405 430 L385 565 L295 565 Z" ${S}/>
+            <polygon points="480,322 492,348 520,350 498,368 505,396 480,380 455,396 462,368 440,350 468,348" ${S6}/>
+            <rect x="385" y="565" width="76" height="125" rx="14" ${S}/>
+            <rect x="499" y="565" width="76" height="125" rx="14" ${S}/>
+            <circle cx="705" cy="435" r="86" ${S}/>
+            <circle cx="705" cy="435" r="58" ${S}/>
+            <circle cx="705" cy="435" r="30" ${S}/>
+            <circle cx="480" cy="215" r="78" ${S}/>
+            <circle cx="452" cy="205" r="9" fill="#111827"/><circle cx="508" cy="205" r="9" fill="#111827"/>
+            <path d="M452 245 Q480 272 508 245" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+          `
+        },
+        {
+          id: "hero-2",
+          name: "2. Kilat Turbo",
+          svg: `
+            <path d="M365 305 L595 305 L635 535 L550 535 L532 435 L428 435 L410 535 L325 535 Z" ${S}/>
+            <polygon points="492,322 452,382 486,382 468,432 528,368 494,368" ${S6}/>
+            <path d="M398 535 L465 535 L430 695 L350 695 Z" ${S}/>
+            <path d="M495 535 L562 535 L625 695 L540 695 Z" ${S}/>
+            <circle cx="480" cy="215" r="78" ${S}/>
+            <path d="M404 195 L446 150 L432 195 Z" ${S6}/>
+            <path d="M556 195 L514 150 L528 195 Z" ${S6}/>
+            <path d="M160 380 L315 380 M130 460 L295 460 M650 400 L820 400" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
+          `
+        },
+        {
+          id: "hero-3",
+          name: "3. Guardian Baja",
+          svg: `
+            <rect x="466" y="88" width="28" height="44" rx="8" ${S6}/>
+            <circle cx="480" cy="78" r="16" ${S6}/>
+            <rect x="385" y="132" width="190" height="145" rx="26" ${S}/>
+            <rect x="415" y="170" width="52" height="32" rx="10" ${S6}/>
+            <rect x="493" y="170" width="52" height="32" rx="10" ${S6}/>
+            <rect x="335" y="295" width="290" height="235" rx="24" ${S}/>
+            <polygon points="480,335 538,405 480,475 422,405" ${S}/>
+            <rect x="235" y="315" width="82" height="185" rx="20" ${S}/>
+            <rect x="643" y="315" width="82" height="185" rx="20" ${S}/>
+            <rect x="372" y="530" width="88" height="165" rx="18" ${S}/>
+            <rect x="500" y="530" width="88" height="165" rx="18" ${S}/>
+          `
+        },
+        {
+          id: "hero-4",
+          name: "4. Pahlawan Angkasa",
+          svg: `
+            <path d="M480 285 L210 190 L285 375 L180 465 L370 475 Z" ${S}/>
+            <path d="M480 285 L750 190 L675 375 L780 465 L590 475 Z" ${S}/>
+            <path d="M375 305 L585 305 L560 555 L400 555 Z" ${S}/>
+            <circle cx="480" cy="410" r="46" ${S}/>
+            <rect x="408" y="555" width="62" height="140" rx="14" ${S}/>
+            <rect x="490" y="555" width="62" height="140" rx="14" ${S}/>
+            <circle cx="480" cy="215" r="78" ${S}/>
+            <path d="M412 182 Q480 125 548 182" fill="none" stroke="#111827" stroke-width="8"/>
+          `
+        }
+      ],
+
+      hewan: [
+        {
+          id: "hewan-1",
+          name: "1. Singa Savana",
+          svg: `
+            <circle cx="480" cy="340" r="195" ${S}/>
+            <circle cx="325" cy="215" r="42" ${S}/>
+            <circle cx="635" cy="215" r="42" ${S}/>
+            <circle cx="480" cy="350" r="128" ${S}/>
+            <circle cx="435" cy="322" r="12" fill="#111827"/><circle cx="525" cy="322" r="12" fill="#111827"/>
+            <polygon points="480,352 456,382 504,382" ${S6}/>
+            <path d="M445 415 Q480 445 515 415" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+          `
+        },
+        {
+          id: "hewan-2",
+          name: "2. Gajah Ramah",
+          svg: `
+            <ellipse cx="480" cy="465" rx="190" ry="135" ${S}/>
+            <ellipse cx="265" cy="355" rx="95" ry="125" ${S}/>
+            <ellipse cx="695" cy="355" rx="95" ry="125" ${S}/>
+            <circle cx="480" cy="335" r="115" ${S}/>
+            <path d="M452 395 Q440 560 545 550 Q585 546 575 505 Q515 515 508 395 Z" ${S}/>
+            <rect x="335" y="560" width="76" height="120" rx="22" ${S}/>
+            <rect x="549" y="560" width="76" height="120" rx="22" ${S}/>
+            <circle cx="435" cy="312" r="11" fill="#111827"/><circle cx="525" cy="312" r="11" fill="#111827"/>
+          `
+        },
+        {
+          id: "hewan-3",
+          name: "3. Paus Biru",
+          svg: `
+            <path d="M165 420 Q255 220 565 245 Q730 260 800 390 L860 325 L885 410 L820 445 L875 505 L815 545 L775 465 Q640 595 360 570 Q210 555 165 420 Z" ${S}/>
+            <path d="M445 250 L495 165 L555 252 Z" ${S}/>
+            <path d="M465 455 L585 535 L525 565 Z" ${S}/>
+            <circle cx="315" cy="385" r="12" fill="#111827"/>
+            <path d="M250 445 Q360 485 520 455" fill="none" stroke="#111827" stroke-width="6"/>
+          `
+        },
+        {
+          id: "hewan-4",
+          name: "4. Burung Hantu",
+          svg: `
+            <ellipse cx="480" cy="415" rx="185" ry="225" ${S}/>
+            <path d="M325 235 L285 135 L405 205 Z" ${S}/>
+            <path d="M635 235 L675 135 L555 205 Z" ${S}/>
+            <circle cx="405" cy="335" r="64" ${S}/>
+            <circle cx="555" cy="335" r="64" ${S}/>
+            <circle cx="405" cy="335" r="26" fill="#111827"/><circle cx="555" cy="335" r="26" fill="#111827"/>
+            <polygon points="480,375 446,435 514,435" ${S6}/>
+            <path d="M345 495 Q480 555 615 495" fill="none" stroke="#111827" stroke-width="7"/>
+          `
+        }
+      ],
+
+      tumbuhan: [
+        {
+          id: "tumbuhan-1",
+          name: "1. Bunga Matahari",
+          svg: `
+            <rect x="458" y="395" width="44" height="285" rx="14" ${S}/>
+            <ellipse cx="365" cy="540" rx="95" ry="44" transform="rotate(-22 365 540)" ${S}/>
+            <ellipse cx="595" cy="540" rx="95" ry="44" transform="rotate(22 595 540)" ${S}/>
+            <g id="petals">
+              <ellipse cx="480" cy="145" rx="44" ry="88" ${S}/>
+              <ellipse cx="480" cy="435" rx="44" ry="88" ${S}/>
+              <ellipse cx="335" cy="290" rx="88" ry="44" ${S}/>
+              <ellipse cx="625" cy="290" rx="88" ry="44" ${S}/>
+              <ellipse cx="378" cy="188" rx="44" ry="88" transform="rotate(-45 378 188)" ${S}/>
+              <ellipse cx="582" cy="188" rx="44" ry="88" transform="rotate(45 582 188)" ${S}/>
+              <ellipse cx="378" cy="392" rx="44" ry="88" transform="rotate(45 378 392)" ${S}/>
+              <ellipse cx="582" cy="392" rx="44" ry="88" transform="rotate(-45 582 392)" ${S}/>
+            </g>
+            <circle cx="480" cy="290" r="95" ${S}/>
+          `
+        },
+        {
+          id: "tumbuhan-2",
+          name: "2. Pohon Rindang",
+          svg: `
+            <path d="M425 685 L445 450 L515 450 L535 685 Z" ${S}/>
+            <circle cx="480" cy="250" r="145" ${S}/>
+            <circle cx="335" cy="340" r="115" ${S}/>
+            <circle cx="625" cy="340" r="115" ${S}/>
+            <circle cx="480" cy="365" r="110" ${S}/>
+            <circle cx="420" cy="260" r="32" ${S6}/>
+            <circle cx="565" cy="315" r="32" ${S6}/>
+          `
+        },
+        {
+          id: "tumbuhan-3",
+          name: "3. Kaktus Gurun",
+          svg: `
+            <path d="M320 555 L640 555 L605 685 L355 685 Z" ${S}/>
+            <rect x="425" y="185" width="110" height="370" rx="55" ${S}/>
+            <path d="M425 385 L315 385 Q275 385 275 345 L275 255 Q275 215 315 215 Q355 215 355 255 L355 315 L425 315 Z" ${S}/>
+            <path d="M535 420 L645 420 Q685 420 685 380 L685 280 Q685 240 645 240 Q605 240 605 280 L605 350 L535 350 Z" ${S}/>
+            <circle cx="480" cy="145" r="38" ${S6}/>
+          `
+        },
+        {
+          id: "tumbuhan-4",
+          name: "4. Daun Tropis",
+          svg: `
+            <path d="M480 685 L480 480" stroke="#111827" stroke-width="14" stroke-linecap="round"/>
+            <path d="M480 105 C675 180 715 415 480 565 C245 415 285 180 480 105 Z" ${S}/>
+            <line x1="480" y1="150" x2="480" y2="540" stroke="#111827" stroke-width="8"/>
+            <path d="M480 230 L605 190 M480 320 L635 285 M480 415 L595 390" stroke="#111827" stroke-width="7"/>
+            <path d="M480 230 L355 190 M480 320 L325 285 M480 415 L365 390" stroke="#111827" stroke-width="7"/>
+          `
+        }
+      ],
+
+      bilangan: [
+        {
+          id: "bil-1",
+          name: "1. Angka 1 - 3",
+          svg: `
+            <path d="M185 220 L255 155 L255 565 L185 565 L185 250 L145 285 L125 240 Z" ${S}/>
+            <path d="M365 250 C365 145 545 145 545 265 C545 355 445 420 420 500 L555 500 L555 565 L350 565 C350 440 475 375 475 270 C475 215 425 210 425 265 Z" ${S}/>
+            <path d="M645 225 C645 150 825 150 825 260 C825 315 785 348 755 358 C795 370 835 405 835 465 C835 585 645 585 645 480 L710 480 C710 525 770 525 770 465 C770 405 725 395 695 395 L695 335 C725 335 760 320 760 265 C760 215 710 215 710 250 Z" ${S}/>
+          `
+        },
+        {
+          id: "bil-2",
+          name: "2. Angka 4 - 6",
+          svg: `
+            <path d="M235 160 L305 160 L305 425 L345 425 L345 485 L305 485 L305 565 L240 565 L240 485 L120 485 L120 420 Z" ${S}/>
+            <path d="M405 165 L585 165 L585 230 L465 230 L455 320 C480 305 595 310 595 435 C595 575 405 585 395 475 L460 475 C468 518 530 515 530 435 C530 365 465 365 438 388 L395 370 Z" ${S}/>
+            <path d="M815 165 L735 165 L655 365 C645 545 835 595 855 445 C865 340 770 305 720 345 Z" ${S}/>
+            <circle cx="755" cy="445" r="42" ${S6}/>
+          `
+        },
+        {
+          id: "bil-3",
+          name: "3. Operasi Tambah (+)",
+          svg: `
+            <rect x="135" y="210" width="175" height="285" rx="35" ${S}/>
+            <rect x="425" y="305" width="110" height="95" rx="18" ${S}/>
+            <rect x="452" y="245" width="56" height="215" rx="14" ${S}/>
+            <rect x="650" y="210" width="175" height="285" rx="35" ${S}/>
+            <rect x="260" y="545" width="440" height="65" rx="18" ${S}/>
+          `
+        },
+        {
+          id: "bil-4",
+          name: "4. Geometri & Pecahan",
+          svg: `
+            <circle cx="240" cy="360" r="125" ${S}/>
+            <path d="M240 235 L240 360 L365 360 Z" ${S6}/>
+            <polygon points="500,235 635,485 365,485" ${S}/>
+            <rect x="685" y="235" width="170" height="250" rx="16" ${S}/>
+            <line x1="685" y1="360" x2="855" y2="360" stroke="#111827" stroke-width="8"/>
+            <line x1="770" y1="235" x2="770" y2="485" stroke="#111827" stroke-width="8"/>
+          `
+        }
+      ],
+
+      bangunan: [
+        {
+          id: "bang-1",
+          name: "1. Rumah Pohon & Kebun",
+          svg: `
+            <rect x="255" y="365" width="450" height="295" ${S}/>
+            <polygon points="215,365 480,155 745,365" ${S}/>
+            <rect x="430" y="475" width="100" height="185" ${S}/>
+            <rect x="295" y="420" width="95" height="90" ${S6}/>
+            <rect x="570" y="420" width="95" height="90" ${S6}/>
+            <rect x="585" y="185" width="58" height="95" ${S}/>
+          `
+        },
+        {
+          id: "bang-2",
+          name: "2. Menara Kota",
+          svg: `
+            <rect x="345" y="205" width="270" height="475" ${S}/>
+            <polygon points="345,205 480,80 615,205" ${S}/>
+            <rect x="435" y="535" width="90" height="145" ${S}/>
+            <rect x="385" y="255" width="55" height="55" ${S6}/>
+            <rect x="520" y="255" width="55" height="55" ${S6}/>
+            <rect x="385" y="345" width="55" height="55" ${S6}/>
+            <rect x="520" y="345" width="55" height="55" ${S6}/>
+            <rect x="385" y="435" width="55" height="55" ${S6}/>
+            <rect x="520" y="435" width="55" height="55" ${S6}/>
+          `
+        },
+        {
+          id: "bang-3",
+          name: "3. Mercusuar Pantai",
+          svg: `
+            <polygon points="385,645 575,645 535,235 425,235" ${S}/>
+            <rect x="415" y="165" width="130" height="75" ${S}/>
+            <polygon points="405,165 480,85 555,165" ${S}/>
+            <line x1="380" y1="365" x2="580" y2="365" stroke="#111827" stroke-width="8"/>
+            <line x1="400" y1="505" x2="560" y2="505" stroke="#111827" stroke-width="8"/>
+            <path d="M90 645 Q280 605 480 645 T870 645 L870 705 L90 705 Z" ${S}/>
+          `
+        },
+        {
+          id: "bang-4",
+          name: "4. Istana Dongeng",
+          svg: `
+            <rect x="260" y="365" width="440" height="295" ${S}/>
+            <rect x="180" y="255" width="110" height="405" ${S}/>
+            <polygon points="170,255 235,125 300,255" ${S}/>
+            <rect x="670" y="255" width="110" height="405" ${S}/>
+            <polygon points="660,255 725,125 790,255" ${S}/>
+            <rect x="415" y="220" width="130" height="145" ${S}/>
+            <polygon points="405,220 480,105 555,220" ${S}/>
+            <path d="M425 660 L425 525 A55 55 0 0 1 535 525 L535 660 Z" ${S}/>
+          `
+        }
+      ],
+
+      museum: [
+        {
+          id: "mus-1",
+          name: "1. Gedung Museum Klasik",
+          svg: `
+            <rect x="150" y="615" width="660" height="55" ${S}/>
+            <rect x="185" y="275" width="590" height="340" ${S}/>
+            <polygon points="130,275 480,115 830,275" ${S}/>
+            <rect x="245" y="315" width="52" height="300" ${S6}/>
+            <rect x="365" y="315" width="52" height="300" ${S6}/>
+            <rect x="543" y="315" width="52" height="300" ${S6}/>
+            <rect x="663" y="315" width="52" height="300" ${S6}/>
+            <rect x="435" y="455" width="90" height="160" ${S}/>
+          `
+        },
+        {
+          id: "mus-2",
+          name: "2. Fosil Dinosaurus",
+          svg: `
+            <rect x="140" y="585" width="680" height="52" rx="10" ${S}/>
+            <path d="M210 345 L690 345" stroke="#111827" stroke-width="18" stroke-linecap="round"/>
+            <path d="M690 345 Q795 320 835 385 L735 415 L690 385 Z" ${S}/>
+            <path d="M690 345 Q760 475 830 585" fill="none" stroke="#111827" stroke-width="14"/>
+            <path d="M210 345 Q130 270 110 355" fill="none" stroke="#111827" stroke-width="14"/>
+            <path d="M325 345 L325 585 M455 345 L455 585 M585 345 L585 585" stroke="#111827" stroke-width="16"/>
+            <ellipse cx="390" cy="345" rx="34" ry="52" ${S6}/>
+            <ellipse cx="520" cy="345" rx="34" ry="52" ${S6}/>
+          `
+        },
+        {
+          id: "mus-3",
+          name: "3. Kendi Kuno",
+          svg: `
+            <rect x="275" y="615" width="410" height="45" ${S}/>
+            <path d="M375 185 L585 185 L555 265 Q685 365 615 545 L565 615 L395 615 L345 545 Q275 365 405 265 Z" ${S}/>
+            <path d="M375 245 Q225 275 285 435 L335 420 Q290 315 388 295 Z" ${S}/>
+            <path d="M585 245 Q735 275 675 435 L625 420 Q670 315 572 295 Z" ${S}/>
+            <rect x="360" y="375" width="240" height="65" ${S6}/>
+          `
+        },
+        {
+          id: "mus-4",
+          name: "4. Lukisan & Bingkai",
+          svg: `
+            <rect x="195" y="135" width="570" height="450" rx="14" ${S}/>
+            <rect x="245" y="185" width="470" height="350" ${S6}/>
+            <circle cx="615" cy="270" r="46" ${S}/>
+            <polygon points="245,535 415,345 555,535" ${S}/>
+            <polygon points="445,535 585,390 715,535" ${S}/>
+          `
+        }
+      ]
+    };
+
     let currentTool = "fill";
     let currentColor = "#ef4444";
     let isDrawing = false;
     let lastPt = null;
-    let customUploadedOutline = null;
 
     const undoStack = [];
     const redoStack = [];
     const MAX_HISTORY = 25;
 
-    // 72 warna terstruktur (netral + 11 hue x 6 tingkat terang/saturasi)
     function generate72Colors() {
-      const colors = [
-        "#ffffff", "#f1f5f9", "#cbd5e1", "#94a3b8", "#64748b", "#334155", "#0f172a"
-      ];
+      const colors = ["#ffffff", "#f1f5f9", "#cbd5e1", "#94a3b8", "#64748b", "#334155", "#0f172a"];
       const hues = [0, 22, 38, 52, 85, 142, 174, 202, 224, 265, 325];
       const tones = [
-        [95, 78],
-        [86, 68],
-        [90, 56],
-        [82, 52],
-        [72, 44],
-        [58, 36]
+        [95, 78], [86, 68], [90, 56],
+        [82, 52], [72, 44], [58, 36]
       ];
-
       for (const h of hues) {
         for (const [l, s] of tones) {
-          if (colors.length < 72) {
-            colors.push(hslToHex(h, s, l));
-          }
+          if (colors.length < 72) colors.push(hslToHex(h, s, l));
         }
       }
       return colors.slice(0, 72);
     }
 
     function hslToHex(h, s, l) {
-      s /= 100;
-      l /= 100;
+      s /= 100; l /= 100;
       const k = n => (n + h / 30) % 12;
       const a = s * Math.min(l, 1 - l);
       const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
@@ -341,12 +734,12 @@
     function buildPalette() {
       const colors = generate72Colors();
       paletteGrid.innerHTML = "";
-      colors.forEach((hex, idx) => {
+      colors.forEach((hex, i) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "swatch" + (idx === 0 ? " selected" : "");
+        btn.className = "swatch";
         btn.style.background = hex;
-        btn.title = `Warna ${idx + 1}: ${hex}`;
+        btn.title = `Warna ${i + 1}: ${hex}`;
         btn.addEventListener("click", () => selectColor(hex, btn));
         paletteGrid.appendChild(btn);
       });
@@ -365,82 +758,37 @@
 
     function setTool(tool) {
       currentTool = tool;
-      Object.entries(toolButtons).forEach(([key, btn]) => {
-        btn.classList.toggle("active", key === tool);
-      });
+      Object.entries(toolButtons).forEach(([k, btn]) => btn.classList.toggle("active", k === tool));
     }
 
-    function getSVGOutline(type) {
-      const baseHead = `
-        <circle cx="480" cy="215" r="78" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-        <circle cx="452" cy="205" r="9" fill="#111827"/>
-        <circle cx="508" cy="205" r="9" fill="#111827"/>
-        <path d="M452 245 Q480 272 508 245" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
-      `;
+    function populateItems() {
+      const cat = categorySelect.value;
+      const list = CATALOG[cat] || [];
+      itemSelect.innerHTML = "";
+      list.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = item.name;
+        itemSelect.appendChild(opt);
+      });
+      loadSelectedItem();
+    }
 
-      const heroMap = {
-        captain: `
-          <path d="M350 300 Q480 275 610 300 L665 565 L575 565 L555 430 L405 430 L385 565 L295 565 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <path d="M415 305 L480 390 L545 305" fill="#ffffff" stroke="#111827" stroke-width="7"/>
-          <polygon points="480,322 492,348 520,350 498,368 505,396 480,380 455,396 462,368 440,350 468,348" fill="#ffffff" stroke="#111827" stroke-width="6"/>
-          <rect x="395" y="430" width="170" height="34" fill="#ffffff" stroke="#111827" stroke-width="7"/>
-          <rect x="385" y="565" width="76" height="125" rx="14" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <rect x="499" y="565" width="76" height="125" rx="14" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <circle cx="695" cy="435" r="88" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <circle cx="695" cy="435" r="62" fill="#ffffff" stroke="#111827" stroke-width="7"/>
-          <circle cx="695" cy="435" r="34" fill="#ffffff" stroke="#111827" stroke-width="7"/>
-          <polygon points="695,408 704,427 725,429 709,443 714,464 695,453 676,464 681,443 665,429 686,427" fill="#ffffff" stroke="#111827" stroke-width="5"/>
-          ${baseHead}
-          <path d="M402 188 L558 188" stroke="#111827" stroke-width="8"/>
-          <polygon points="480,142 490,164 514,166 496,181 502,204 480,191 458,204 464,181 446,166 470,164" fill="#ffffff" stroke="#111827" stroke-width="5"/>
-        `,
-        flash: `
-          <path d="M365 305 L595 305 L635 535 L550 535 L532 435 L428 435 L410 535 L325 535 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <polygon points="492,322 452,382 486,382 468,432 528,368 494,368" fill="#ffffff" stroke="#111827" stroke-width="7"/>
-          <path d="M398 535 L465 535 L430 695 L350 695 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <path d="M495 535 L562 535 L625 695 L540 695 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          ${baseHead}
-          <path d="M404 195 L446 150 L432 195 Z" fill="#ffffff" stroke="#111827" stroke-width="6"/>
-          <path d="M556 195 L514 150 L528 195 Z" fill="#ffffff" stroke="#111827" stroke-width="6"/>
-          <path d="M180 370 L320 370 M140 450 L300 450 M650 385 L810 385" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
-        `,
-        robo: `
-          <rect x="466" y="88" width="28" height="44" rx="8" fill="#ffffff" stroke="#111827" stroke-width="7"/>
-          <circle cx="480" cy="80" r="16" fill="#ffffff" stroke="#111827" stroke-width="7"/>
-          <rect x="385" y="132" width="190" height="145" rx="26" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <rect x="415" y="170" width="52" height="32" rx="10" fill="#ffffff" stroke="#111827" stroke-width="7"/>
-          <rect x="493" y="170" width="52" height="32" rx="10" fill="#ffffff" stroke="#111827" stroke-width="7"/>
-          <rect x="430" y="228" width="100" height="24" rx="8" fill="#ffffff" stroke="#111827" stroke-width="7"/>
-          <rect x="335" y="295" width="290" height="235" rx="24" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <polygon points="480,335 538,405 480,475 422,405" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <rect x="235" y="315" width="82" height="185" rx="20" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <rect x="643" y="315" width="82" height="185" rx="20" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <rect x="372" y="530" width="88" height="165" rx="18" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <rect x="500" y="530" width="88" height="165" rx="18" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-        `,
-        nova: `
-          <path d="M480 285 L210 190 L285 375 L180 465 L370 475 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <path d="M480 285 L750 190 L675 375 L780 465 L590 475 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <path d="M375 305 L585 305 L560 555 L400 555 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <circle cx="480" cy="410" r="46" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <rect x="408" y="555" width="62" height="140" rx="14" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          <rect x="490" y="555" width="62" height="140" rx="14" fill="#ffffff" stroke="#111827" stroke-width="8"/>
-          ${baseHead}
-          <path d="M412 182 Q480 125 548 182" fill="none" stroke="#111827" stroke-width="8"/>
-        `
-      };
+    function loadSelectedItem() {
+      const cat = categorySelect.value;
+      const list = CATALOG[cat] || [];
+      const item = list.find(x => x.id === itemSelect.value) || list[0];
+      if (!item) return;
+
+      const catLabel = categorySelect.selectedOptions[0]?.textContent || cat;
+      activeTitle.textContent = `Kategori: ${catLabel} — ${item.name}`;
 
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
           <rect width="${WIDTH}" height="${HEIGHT}" fill="#ffffff"/>
-          ${heroMap[type] || heroMap.captain}
+          ${item.svg}
         </svg>
       `;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
-
-    function loadCharacter(type) {
-      customUploadedOutline = null;
       const img = new Image();
       img.onload = () => {
         clearPaintLayer();
@@ -448,7 +796,7 @@
         outlineCtx.drawImage(img, 0, 0, WIDTH, HEIGHT);
         resetHistory();
       };
-      img.src = getSVGOutline(type);
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
     function clearPaintLayer() {
@@ -463,22 +811,19 @@
     }
 
     function pushUndoSnapshot() {
-      const snap = paintCtx.getImageData(0, 0, WIDTH, HEIGHT);
-      undoStack.push(snap);
+      undoStack.push(paintCtx.getImageData(0, 0, WIDTH, HEIGHT));
       if (undoStack.length > MAX_HISTORY) undoStack.shift();
       redoStack.length = 0;
     }
 
     function undo() {
       if (undoStack.length <= 1) return;
-      const current = undoStack.pop();
-      redoStack.push(current);
-      const prev = undoStack[undoStack.length - 1];
-      paintCtx.putImageData(prev, 0, 0);
+      redoStack.push(undoStack.pop());
+      paintCtx.putImageData(undoStack[undoStack.length - 1], 0, 0);
     }
 
     function redo() {
-      if (redoStack.length === 0) return;
+      if (!redoStack.length) return;
       const next = redoStack.pop();
       undoStack.push(next);
       paintCtx.putImageData(next, 0, 0);
@@ -486,25 +831,18 @@
 
     function canvasPoint(e) {
       const rect = paintCanvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const t = e.touches?.[0] || e.changedTouches?.[0] || e;
       return {
-        x: Math.floor(((clientX - rect.left) / rect.width) * WIDTH),
-        y: Math.floor(((clientY - rect.top) / rect.height) * HEIGHT)
+        x: Math.floor(((t.clientX - rect.left) / rect.width) * WIDTH),
+        y: Math.floor(((t.clientY - rect.top) / rect.height) * HEIGHT)
       };
     }
 
-    function hexToRgba(hex) {
-      const clean = hex.replace("#", "");
-      return [
-        parseInt(clean.slice(0, 2), 16),
-        parseInt(clean.slice(2, 4), 16),
-        parseInt(clean.slice(4, 6), 16),
-        255
-      ];
+    function hexToRgb(hex) {
+      const c = hex.replace("#", "");
+      return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)];
     }
 
-    // Flood Fill menggabungkan batas garis (outline) agar warna tidak bocor ke luar
     function floodFill(startX, startY, fillHex) {
       if (startX < 0 || startX >= WIDTH || startY < 0 || startY >= HEIGHT) return;
 
@@ -513,20 +851,15 @@
       const data = paintData.data;
       const oData = outlineData.data;
 
-      const startIdx = (startY * WIDTH + startX) * 4;
-      const targetR = data[startIdx];
-      const targetG = data[startIdx + 1];
-      const targetB = data[startIdx + 2];
-
-      const [fillR, fillG, fillB] = hexToRgba(fillHex);
-      if (targetR === fillR && targetG === fillG && targetB === fillB) return;
+      const sIdx = (startY * WIDTH + startX) * 4;
+      const tR = data[sIdx], tG = data[sIdx + 1], tB = data[sIdx + 2];
+      const [fR, fG, fB] = hexToRgb(fillHex);
+      if (tR === fR && tG === fG && tB === fB) return;
 
       const visited = new Uint8Array(WIDTH * HEIGHT);
       const stack = [startX, startY];
 
-      const isBoundary = idx => oData[idx + 3] > 140 && (oData[idx] + oData[idx + 1] + oData[idx + 2]) < 240;
-
-      while (stack.length > 0) {
+      while (stack.length) {
         const y = stack.pop();
         const x = stack.pop();
         if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT) continue;
@@ -536,20 +869,16 @@
         visited[pIdx] = 1;
 
         const idx = pIdx * 4;
-        if (isBoundary(idx)) continue;
+        const isOutline = oData[idx + 3] > 140 && (oData[idx] + oData[idx + 1] + oData[idx + 2]) < 240;
+        if (isOutline) continue;
 
-        const matchesTarget =
-          Math.abs(data[idx] - targetR) <= 28 &&
-          Math.abs(data[idx + 1] - targetG) <= 28 &&
-          Math.abs(data[idx + 2] - targetB) <= 28;
+        const matches =
+          Math.abs(data[idx] - tR) <= 28 &&
+          Math.abs(data[idx + 1] - tG) <= 28 &&
+          Math.abs(data[idx + 2] - tB) <= 28;
+        if (!matches) continue;
 
-        if (!matchesTarget) continue;
-
-        data[idx] = fillR;
-        data[idx + 1] = fillG;
-        data[idx + 2] = fillB;
-        data[idx + 3] = 255;
-
+        data[idx] = fR; data[idx + 1] = fG; data[idx + 2] = fB; data[idx + 3] = 255;
         stack.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
       }
 
@@ -557,15 +886,15 @@
       pushUndoSnapshot();
     }
 
-    function drawStroke(from, to) {
+    function drawStroke(a, b) {
       paintCtx.save();
       paintCtx.lineCap = "round";
       paintCtx.lineJoin = "round";
       paintCtx.lineWidth = Number(brushSizeInput.value);
       paintCtx.strokeStyle = currentTool === "eraser" ? "#ffffff" : currentColor;
       paintCtx.beginPath();
-      paintCtx.moveTo(from.x, from.y);
-      paintCtx.lineTo(to.x, to.y);
+      paintCtx.moveTo(a.x, a.y);
+      paintCtx.lineTo(b.x, b.y);
       paintCtx.stroke();
       paintCtx.restore();
     }
@@ -606,26 +935,22 @@
       ctx.drawImage(outlineCanvas, 0, 0);
 
       const link = document.createElement("a");
-      link.download = `mewarnai-${characterSelect.value}.png`;
+      link.download = `mewarnai-${categorySelect.value}-${itemSelect.value}.png`;
       link.href = out.toDataURL("image/png");
       link.click();
     }
 
-    // Event listeners
-    paintCanvas.addEventListener("mousedown", onPointerDown);
-    window.addEventListener("mousemove", onPointerMove);
-    window.addEventListener("mouseup", onPointerUp);
+    paintCanvas.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
 
-    paintCanvas.addEventListener("touchstart", onPointerDown, { passive: false });
-    window.addEventListener("touchmove", onPointerMove, { passive: false });
-    window.addEventListener("touchend", onPointerUp);
+    categorySelect.addEventListener("change", populateItems);
+    itemSelect.addEventListener("change", loadSelectedItem);
 
     toolButtons.fill.addEventListener("click", () => setTool("fill"));
     toolButtons.brush.addEventListener("click", () => setTool("brush"));
     toolButtons.eraser.addEventListener("click", () => setTool("eraser"));
-
     customColor.addEventListener("input", e => selectColor(e.target.value, null));
-    characterSelect.addEventListener("change", e => loadCharacter(e.target.value));
 
     uploadInput.addEventListener("change", e => {
       const file = e.target.files?.[0];
@@ -634,13 +959,13 @@
       reader.onload = ev => {
         const img = new Image();
         img.onload = () => {
-          customUploadedOutline = img;
           clearPaintLayer();
           outlineCtx.clearRect(0, 0, WIDTH, HEIGHT);
           const scale = Math.min(WIDTH / img.width, HEIGHT / img.height);
           const w = img.width * scale;
           const h = img.height * scale;
           outlineCtx.drawImage(img, (WIDTH - w) / 2, (HEIGHT - h) / 2, w, h);
+          activeTitle.textContent = `Upload Polos: ${file.name}`;
           resetHistory();
         };
         img.src = ev.target.result;
@@ -656,9 +981,8 @@
     });
     document.getElementById("saveBtn").addEventListener("click", saveMergedPNG);
 
-    // Inisialisasi
     buildPalette();
-    loadCharacter(characterSelect.value);
+    populateItems();
   </script>
 </body>
 </html>
