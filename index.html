@@ -3,1046 +3,662 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem Pengadaan</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Mewarnai Superhero Anak (72 Warna)</title>
   <style>
-    .print-only { display: none; }
+    :root {
+      --bg: #f4f6fb;
+      --panel: #ffffff;
+      --border: #dfe4ee;
+      --text: #1e293b;
+      --accent: #2563eb;
+    }
 
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 8mm;
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, button, label.btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+      font-weight: 600;
+    }
+
+    button.danger {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .size-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      background: var(--bg);
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 14px;
+      padding: 14px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
       }
+    }
 
-      html, body {
-        width: 100%;
-        background: #ffffff !important;
-        color: #0f172a !important;
-        font-size: 10.5px !important;
-        line-height: 1.3 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
+    .canvas-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 520px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
 
-      .no-print { display: none !important; }
-      .print-only { display: block !important; }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 4 / 3;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      touch-action: none;
+    }
 
-      .print-container {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
+    .canvas-wrap canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
 
-      .print-grid {
-        display: grid !important;
-        grid-template-columns: 1.65fr 1fr !important;
-        gap: 10px !important;
-        margin-top: 8px !important;
-      }
+    #outlineCanvas {
+      pointer-events: none;
+    }
 
-      .print-left-col {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 8px !important;
-      }
+    .palette-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-      .print-card {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-        border-radius: 8px !important;
-        padding: 10px 12px !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
+    .palette-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
 
-      .print-card h2 {
-        font-size: 12px !important;
-        margin-bottom: 4px !important;
-      }
+    .active-swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
 
-      .print-table-wrap {
-        overflow: visible !important;
-      }
+    .active-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid #0f172a;
+    }
 
-      .print-table {
-        min-width: 100% !important;
-        width: 100% !important;
-        font-size: 10px !important;
-      }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 5px;
+    }
 
-      .print-table th,
-      .print-table td {
-        padding: 4px 5px !important;
-      }
+    .swatch {
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      cursor: pointer;
+      padding: 0;
+    }
 
-      .print-table input,
-      .print-table select {
-        border: none !important;
-        background: transparent !important;
-        padding: 0 !important;
-        font-size: 10px !important;
-        appearance: none !important;
-        -webkit-appearance: none !important;
-      }
+    .swatch.selected {
+      outline: 3px solid #0f172a;
+      outline-offset: -2px;
+      transform: scale(1.06);
+      z-index: 2;
+    }
 
-      .print-form-field {
-        border: none !important;
-        background: transparent !important;
-        padding: 1px 0 !important;
-        min-height: 0 !important;
-        font-size: 10.5px !important;
-      }
-
-      .print-compact-notes {
-        rows: 1 !important;
-      }
+    .hint {
+      font-size: 0.8rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: center;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
-  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-6 print-container">
-    <!-- Header Cetak Modern (Muncul saat Print) -->
-    <div class="print-only border-b-2 border-slate-900 pb-2.5 mb-2">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <div class="text-[10px] font-bold uppercase tracking-widest text-indigo-700">
-            Dokumen Resmi Pengadaan · IDN Tax &amp; Budget
-          </div>
-          <h1 class="text-lg font-extrabold tracking-tight text-slate-900">
-            PURCHASE ORDER (PESANAN PEMBELIAN)
-          </h1>
-          <p class="text-[10px] text-slate-600 mt-0.5">
-            Vendor: <strong id="print-vendor-name" class="text-slate-900">-</strong>
-            <span class="mx-1.5">•</span>
-            NPWP: <span id="print-vendor-npwp" class="font-mono text-slate-800">-</span>
-          </p>
-        </div>
-        <div class="text-right text-[10px] space-y-0.5">
-          <div class="font-mono font-bold text-xs text-slate-900" id="print-po-number">PO-2026-1119-101</div>
-          <div>Status: <strong id="print-po-status" class="text-slate-900">Draft</strong></div>
-          <div>Tanggal PO: <span id="print-po-date" class="font-medium text-slate-800">2026-11-19</span></div>
-          <div>Jatuh Tempo: <span id="print-due-date" class="font-medium text-slate-800">2026-12-19</span></div>
-        </div>
+<body>
+  <header>
+    <div class="brand">🦸 Studio Mewarnai Superhero</div>
+    <div class="toolbar">
+      <select id="characterSelect" aria-label="Pilih karakter superhero">
+        <option value="captain">1. Kapten Bintang (Perisai &amp; Jubah)</option>
+        <option value="flash">2. Kilat Turbo (Lari Cepat &amp; Petir)</option>
+        <option value="robo">3. Guardian Baja (Robot Pelindung)</option>
+        <option value="nova">4. Pahlawan Angkasa (Topeng &amp; Sayap)</option>
+      </select>
+
+      <label class="btn" title="Unggah gambar polos PNG/JPG/SVG">
+        📁 Upload Gambar
+        <input id="uploadInput" type="file" accept="image/*" hidden />
+      </label>
+
+      <button id="toolFill" class="active" type="button">🪣 Cat Tumpah</button>
+      <button id="toolBrush" type="button">🖌️ Kuas</button>
+      <button id="toolEraser" type="button">🧽 Hapus</button>
+
+      <div class="size-control">
+        <span>Tebal</span>
+        <input id="brushSize" type="range" min="4" max="42" value="14" />
       </div>
-      <div class="mt-1.5 pt-1.5 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-600">
-        <div>Cost Center: <strong id="print-cost-center" class="text-slate-900">-</strong></div>
-        <div>Dicetak: <span id="print-generated-at" class="font-mono">-</span></div>
-      </div>
+
+      <button id="undoBtn" type="button">↩️ Undo</button>
+      <button id="redoBtn" type="button">↪️ Redo</button>
+      <button id="resetBtn" class="danger" type="button">🔄 Polos (Reset)</button>
+      <button id="saveBtn" class="primary" type="button">💾 Simpan PNG</button>
     </div>
+  </header>
 
-    <!-- Top Bar Layar -->
-    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-200 no-print">
-      <div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
-            IDN Tax & Budget
-          </span>
-          <span class="text-xs text-slate-500">
-            No. PO: <strong id="po-number" class="font-mono text-slate-800">PO-2026-1119-101</strong>
-          </span>
-          <span id="po-status-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
-            Draft
-          </span>
-        </div>
-        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Purchase Order (Pesanan Pembelian)</h1>
-        <p class="text-xs sm:text-sm text-slate-500">Kelola pengajuan PO, cek limit cost center, jatuh tempo, cetak dokumen, dan histori.</p>
+  <main class="workspace">
+    <section class="canvas-card">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="paintCanvas" width="960" height="720"></canvas>
+        <canvas id="outlineCanvas" width="960" height="720"></canvas>
       </div>
-
-      <div class="flex flex-wrap items-center gap-2 no-print">
-        <button type="button" id="btn-reset-all"
-          class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
-          Reset All
-        </button>
-        <button type="button" id="btn-new-po"
-          class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
-          + PO Baru
-        </button>
-        <button type="button" id="btn-print-po"
-          class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
-          🖨️ Print PO
-        </button>
-      </div>
-    </header>
-
-    <!-- Main Form + Summary Grid -->
-    <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6 print-grid">
-      <!-- Kolom Kiri & Tengah -->
-      <div class="lg:col-span-2 space-y-6 print-left-col">
-        <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs print-card space-y-4">
-          <h2 class="text-base font-semibold text-slate-900">Informasi Utama, Cost Center & Jatuh Tempo</h2>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Vendor / Pemasok *</label>
-              <input type="text" id="vendor-name" placeholder="PT Nusantara Digital Prima"
-                class="print-form-field w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">NPWP Vendor</label>
-              <input type="text" id="vendor-npwp" placeholder="00.123.456.7-890.000"
-                class="print-form-field w-full rounded-lg border-slate-300 border px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div class="sm:col-span-2 lg:col-span-2">
-              <label class="block text-xs font-medium text-slate-700 mb-1">Cost Center *</label>
-              <select id="cost-center"
-                class="print-form-field w-full rounded-lg border-slate-300 border px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                <option value="CC-101-IT">CC-101 — Teknologi Informasi (IT)</option>
-                <option value="CC-102-OPS">CC-102 — Operasional & Logistik</option>
-                <option value="CC-103-MKT">CC-103 — Pemasaran & Brand</option>
-                <option value="CC-104-FIN">CC-104 — Keuangan & Legal</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Tanggal PO *</label>
-              <input type="date" id="po-date" value="2026-11-19"
-                class="print-form-field w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Term (TOP)</label>
-              <select id="top-days"
-                class="no-print w-full rounded-lg border-slate-300 border px-2.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                <option value="14">14 Hari</option>
-                <option value="30" selected>30 Hari</option>
-                <option value="45">45 Hari</option>
-                <option value="custom">Custom</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Jatuh Tempo *</label>
-              <input type="date" id="due-date" value="2026-12-19"
-                class="print-form-field w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-          </div>
-
-          <div id="budget-box" class="no-print rounded-lg border border-slate-200 bg-slate-50 p-3.5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-semibold text-slate-700">Limit Anggaran Cost Center</span>
-              <span id="budget-status-text" class="font-semibold text-emerald-700">Aman</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-              <div>Limit Total: <strong id="budget-limit-val" class="text-slate-900">Rp 0</strong></div>
-              <div>Terpakai (Disetujui): <strong id="budget-used-val" class="text-slate-900">Rp 0</strong></div>
-              <div>Sisa Setelah PO Ini: <strong id="budget-remaining-val" class="text-indigo-700">Rp 0</strong></div>
-            </div>
-            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
-              <div id="budget-bar" class="h-2 bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <p id="budget-warning" class="hidden text-xs font-medium text-rose-700">
-              ⚠️ Nilai PO melebihi sisa limit anggaran Cost Center ini!
-            </p>
-          </div>
-
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Deskripsi Kebutuhan / Catatan</label>
-            <textarea id="po-notes" rows="2" placeholder="Tuliskan deskripsi pengadaan barang/jasa..."
-              class="print-form-field print-compact-notes w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-          </div>
-        </section>
-
-        <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs print-card space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-semibold text-slate-900">Rincian Biaya & Pajak Indonesia</h2>
-              <p class="text-xs text-slate-500 no-print">Otomatis hitung DPP, PPN, dan potongan PPh (PPh 23 / PPh 4(2)).</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 no-print">
-              <select id="preset-item"
-                class="rounded-lg border-slate-300 border px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                <option value="">+ Preset Item Cepat...</option>
-                <option value="cloud">Lisensi Cloud & SaaS (PPN 11%, PPh 23 2%)</option>
-                <option value="laptop">Laptop / Perangkat IT (PPN 11%, PPh 0%)</option>
-                <option value="konsultan">Jasa Konsultan / Maintenance (PPN 11%, PPh 23 2%)</option>
-                <option value="sewa">Sewa Ruang / Gudang (PPN 11%, PPh 4(2) 10%)</option>
-              </select>
-              <button type="button" id="add-item-btn"
-                class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
-                + Tambah Item
-              </button>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto print-table-wrap">
-            <table class="w-full min-w-[680px] text-left border-collapse print-table">
-              <thead>
-                <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
-                  <th class="py-2 pr-2">Deskripsi</th>
-                  <th class="py-2 px-2 w-20 text-right">Qty</th>
-                  <th class="py-2 px-2 w-32 text-right">Harga Satuan</th>
-                  <th class="py-2 px-2 w-28">PPN</th>
-                  <th class="py-2 px-2 w-40">PPh Potong</th>
-                  <th class="py-2 pl-2 w-32 text-right">Subtotal</th>
-                  <th class="py-2 pl-2 w-8 no-print"></th>
-                </tr>
-              </thead>
-              <tbody id="items-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-
-      <!-- Kolom Kanan -->
-      <div class="space-y-6">
-        <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs print-card space-y-3">
-          <h2 class="text-base font-semibold text-slate-900">Ringkasan Biaya & Pajak</h2>
-          <div class="flex justify-between text-sm text-slate-600">
-            <span>DPP</span>
-            <span id="sum-dpp" class="font-medium text-slate-900">Rp 0</span>
-          </div>
-          <div class="flex justify-between text-sm text-emerald-700">
-            <span>(+) PPN</span>
-            <span id="sum-ppn" class="font-medium">Rp 0</span>
-          </div>
-          <div class="flex justify-between text-sm text-rose-700">
-            <span>(-) Potongan PPh</span>
-            <span id="sum-pph" class="font-medium">Rp 0</span>
-          </div>
-          <div class="border-t border-slate-200 pt-3 flex justify-between items-baseline">
-            <span class="text-sm font-semibold text-slate-900">Total Tagihan Netto</span>
-            <span id="sum-net" class="text-lg font-bold text-indigo-700">Rp 0</span>
-          </div>
-          <div class="text-xs text-slate-500 flex justify-between pt-1">
-            <span>Jatuh Tempo:</span>
-            <strong id="sum-due-date" class="text-slate-700">2026-12-19</strong>
-          </div>
-
-          <div class="print-only pt-3 mt-2 border-t border-slate-200 grid grid-cols-2 gap-4 text-center text-[10px]">
-            <div>
-              <div class="text-slate-500 mb-6">Diajukan Oleh</div>
-              <div class="border-t border-slate-400 pt-1 font-semibold text-slate-800">Admin Pengadaan</div>
-            </div>
-            <div>
-              <div class="text-slate-500 mb-6">Disetujui Oleh</div>
-              <div class="border-t border-slate-400 pt-1 font-semibold text-slate-800">Supervisor</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs no-print space-y-4">
-          <div>
-            <h2 class="text-base font-semibold text-slate-900">Proses PO & Persetujuan Supervisor</h2>
-            <p class="text-xs text-slate-500">Submit PO hanya 1x per PO, lalu Approve (1x) atau Revisi.</p>
-          </div>
-
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Catatan / Keterangan</label>
-            <input type="text" id="action-note" placeholder="Catatan submit, approval supervisor, atau revisi..."
-              class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <p id="saved-submit-note-hint" class="hidden mt-1 text-[11px] text-indigo-700"></p>
-            <p id="form-validation-msg" class="hidden mt-1 text-xs font-medium text-rose-700"></p>
-          </div>
-
-          <button type="button" id="btn-submit"
-            class="w-full py-2.5 px-4 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed transition">
-            Submit PO
-          </button>
-
-          <div class="pt-1 border-t border-slate-100 space-y-2">
-            <div class="flex items-center justify-between text-xs text-slate-500">
-              <span>Keputusan Supervisor</span>
-              <span id="approve-lock-info" class="font-medium text-slate-600">Submit PO dulu sebelum Approve &amp; Revisi</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" id="btn-sup-approve" disabled
-                class="py-2.5 px-3 rounded-lg text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed transition">
-                Approve
-              </button>
-              <button type="button" id="btn-sup-revise" disabled
-                class="py-2.5 px-3 rounded-lg text-sm font-semibold bg-amber-500 text-white hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed transition">
-                Revisi
-              </button>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-
-    <!-- Histori Pengajuan PO & Histori Log -->
-    <section class="mt-8 grid grid-cols-1 xl:grid-cols-2 gap-6 no-print">
-      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 class="text-base font-semibold text-slate-900">Histori Pengajuan PO</h2>
-            <p class="text-xs text-slate-500">Klik baris untuk memuat ulang PO ke form.</p>
-          </div>
-          <input type="search" id="search-po" placeholder="Cari no. PO, vendor, cost center, status..."
-            class="w-full sm:w-64 rounded-lg border-slate-300 border px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500 uppercase">
-                <th class="py-2 pr-2">No. PO / Vendor</th>
-                <th class="py-2 px-2">Cost Center</th>
-                <th class="py-2 px-2">Jatuh Tempo</th>
-                <th class="py-2 px-2 text-right">Total</th>
-                <th class="py-2 pl-2">Status</th>
-              </tr>
-            </thead>
-            <tbody id="po-history-tbody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 class="text-base font-semibold text-slate-900">Histori Log & Persetujuan</h2>
-            <p class="text-xs text-slate-500">Log aktivitas tersimpan; PO yang di-Approve otomatis masuk ke log histori.</p>
-          </div>
-          <input type="search" id="search-log" placeholder="Cari log, no. PO, peran, keterangan..."
-            class="w-full sm:w-64 rounded-lg border-slate-300 border px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
-
-        <ul id="log-history-list" class="divide-y divide-slate-100 text-xs max-h-80 overflow-y-auto"></ul>
+      <div class="hint">
+        Tips: Gunakan <strong>Cat Tumpah</strong> untuk mewarnai area tertutup sekali klik, atau <strong>Kuas</strong> untuk gradasi &amp; detail.
       </div>
     </section>
-  </div>
+
+    <aside class="palette-card">
+      <div class="palette-header">
+        <span>Palet 72 Warna</span>
+        <div class="active-swatch">
+          <span id="activeDot" class="active-dot"></span>
+          <span id="activeHex">#EF4444</span>
+        </div>
+      </div>
+
+      <div id="paletteGrid" class="palette-grid" role="group" aria-label="72 pilihan warna"></div>
+
+      <label class="btn" style="justify-content: center;">
+        🎨 Warna Kustom
+        <input id="customColor" type="color" value="#ef4444" style="margin-left:6px;" />
+      </label>
+    </aside>
+  </main>
 
   <script>
-    const STORAGE_KEYS = {
-      POS: 'po_app_v4_pos',
-      LOGS: 'po_app_v4_logs',
-      SEQ: 'po_app_v4_seq'
+    const WIDTH = 960;
+    const HEIGHT = 720;
+
+    const paintCanvas = document.getElementById("paintCanvas");
+    const paintCtx = paintCanvas.getContext("2d", { willReadFrequently: true });
+    const outlineCanvas = document.getElementById("outlineCanvas");
+    const outlineCtx = outlineCanvas.getContext("2d", { willReadFrequently: true });
+
+    const paletteGrid = document.getElementById("paletteGrid");
+    const activeDot = document.getElementById("activeDot");
+    const activeHex = document.getElementById("activeHex");
+    const customColor = document.getElementById("customColor");
+    const characterSelect = document.getElementById("characterSelect");
+    const uploadInput = document.getElementById("uploadInput");
+    const brushSizeInput = document.getElementById("brushSize");
+
+    const toolButtons = {
+      fill: document.getElementById("toolFill"),
+      brush: document.getElementById("toolBrush"),
+      eraser: document.getElementById("toolEraser")
     };
 
-    const COST_CENTERS = {
-      'CC-101-IT': { name: 'CC-101 — Teknologi Informasi (IT)', limit: 150000000 },
-      'CC-102-OPS': { name: 'CC-102 — Operasional & Logistik', limit: 200000000 },
-      'CC-103-MKT': { name: 'CC-103 — Pemasaran & Brand', limit: 120000000 },
-      'CC-104-FIN': { name: 'CC-104 — Keuangan & Legal', limit: 100000000 }
-    };
+    let currentTool = "fill";
+    let currentColor = "#ef4444";
+    let isDrawing = false;
+    let lastPt = null;
+    let customUploadedOutline = null;
 
-    const ITEM_PRESETS = {
-      cloud: { desc: 'Layanan Cloud & Lisensi Software', qty: 1, price: 18000000, ppn: 0.11, pph: 0.02 },
-      laptop: { desc: 'Laptop Kerja & Aksesoris IT', qty: 2, price: 12500000, ppn: 0.11, pph: 0 },
-      konsultan: { desc: 'Jasa Implementasi & Maintenance Sistem', qty: 1, price: 25000000, ppn: 0.11, pph: 0.02 },
-      sewa: { desc: 'Sewa Ruang Operasional Bulanan', qty: 1, price: 15000000, ppn: 0.11, pph: 0.10 }
-    };
+    const undoStack = [];
+    const redoStack = [];
+    const MAX_HISTORY = 25;
 
-    const formatIDR = (n) =>
-      new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n || 0);
+    // 72 warna terstruktur (netral + 11 hue x 6 tingkat terang/saturasi)
+    function generate72Colors() {
+      const colors = [
+        "#ffffff", "#f1f5f9", "#cbd5e1", "#94a3b8", "#64748b", "#334155", "#0f172a"
+      ];
+      const hues = [0, 22, 38, 52, 85, 142, 174, 202, 224, 265, 325];
+      const tones = [
+        [95, 78],
+        [86, 68],
+        [90, 56],
+        [82, 52],
+        [72, 44],
+        [58, 36]
+      ];
 
-    const loadData = (key, fallback) => {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    };
-
-    const saveData = (key, value) => localStorage.setItem(key, JSON.stringify(value));
-
-    let poList = loadData(STORAGE_KEYS.POS, []);
-    let logList = loadData(STORAGE_KEYS.LOGS, []);
-    let seqNum = loadData(STORAGE_KEYS.SEQ, 101);
-
-    // Status: 'Draft' | 'Submitted' | 'Approved' | 'Revisi'
-    let currentStatus = 'Draft';
-    let currentSubmittedOnce = false; // Flag khusus: Submit PO hanya boleh 1x per PO
-    let hasSubmittedCurrentPo = false;
-    let currentApprovedOnce = false;
-    let currentSubmittedNote = '';
-
-    const tbody = document.getElementById('items-tbody');
-    const btnSubmit = document.getElementById('btn-submit');
-    const btnApprove = document.getElementById('btn-sup-approve');
-    const btnRevise = document.getElementById('btn-sup-revise');
-    const approveLockInfo = document.getElementById('approve-lock-info');
-    const savedSubmitNoteHint = document.getElementById('saved-submit-note-hint');
-    const formValidationMsg = document.getElementById('form-validation-msg');
-
-    const clearValidationMsg = () => {
-      formValidationMsg.textContent = '';
-      formValidationMsg.classList.add('hidden');
-    };
-
-    const showValidationMsg = (msg) => {
-      formValidationMsg.textContent = msg;
-      formValidationMsg.classList.remove('hidden');
-    };
-
-    const generatePoNumber = () => {
-      const d = new Date();
-      const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-      return `PO-${ymd}-${seqNum}`;
-    };
-
-    const applyDueDateFromTop = () => {
-      const topVal = document.getElementById('top-days').value;
-      if (topVal === 'custom') return;
-      const days = parseInt(topVal, 10);
-      const poDateStr = document.getElementById('po-date').value;
-      if (!poDateStr || Number.isNaN(days)) return;
-
-      const base = new Date(`${poDateStr}T00:00:00`);
-      if (Number.isNaN(base.getTime())) return;
-      base.setDate(base.getDate() + days);
-
-      const yyyy = base.getFullYear();
-      const mm = String(base.getMonth() + 1).padStart(2, '0');
-      const dd = String(base.getDate()).padStart(2, '0');
-      document.getElementById('due-date').value = `${yyyy}-${mm}-${dd}`;
-      calculateAndUpdateBudget();
-    };
-
-    const syncActionButtonsState = () => {
-      const isApproved = currentStatus === 'Approved' || currentApprovedOnce;
-      // Submit PO dikunci jika sudah pernah di-Submit (1x) atau sudah Approved
-      btnSubmit.disabled = isApproved || currentSubmittedOnce;
-
-      // Approve & Revisi aktif hanya jika PO sedang menunggu proses setelah Submit dan belum Approved
-      const canActAfterSubmit = hasSubmittedCurrentPo && !isApproved;
-      btnApprove.disabled = !canActAfterSubmit;
-      btnRevise.disabled = !canActAfterSubmit;
-
-      if (isApproved) {
-        approveLockInfo.textContent = 'Sudah di-Approve (1x) · Submit & Revisi terkunci';
-        approveLockInfo.className = 'font-semibold text-emerald-700';
-      } else if (currentSubmittedOnce && !hasSubmittedCurrentPo) {
-        approveLockInfo.textContent = 'Submit PO sudah 1x · PO dalam status Revisi';
-        approveLockInfo.className = 'font-medium text-rose-700';
-      } else if (!hasSubmittedCurrentPo) {
-        approveLockInfo.textContent = 'Submit PO dulu sebelum Approve & Revisi';
-        approveLockInfo.className = 'font-medium text-amber-700';
-      } else {
-        approveLockInfo.textContent = 'Sudah di-Submit (1x) · Menunggu Supervisor';
-        approveLockInfo.className = 'font-medium text-slate-600';
-      }
-
-      if (currentSubmittedNote) {
-        savedSubmitNoteHint.textContent = `Catatan saat Submit PO: "${currentSubmittedNote}"`;
-        savedSubmitNoteHint.classList.remove('hidden');
-      } else {
-        savedSubmitNoteHint.textContent = '';
-        savedSubmitNoteHint.classList.add('hidden');
-      }
-    };
-
-    const syncPrintPreview = () => {
-      const ccCode = document.getElementById('cost-center').value;
-      const ccLabel = COST_CENTERS[ccCode]?.name || ccCode;
-      document.getElementById('print-po-number').textContent = document.getElementById('po-number').textContent;
-      document.getElementById('print-po-status').textContent = currentStatus;
-      document.getElementById('print-vendor-name').textContent =
-        document.getElementById('vendor-name').value.trim() || 'Vendor Tanpa Nama';
-      document.getElementById('print-vendor-npwp').textContent =
-        document.getElementById('vendor-npwp').value.trim() || '-';
-      document.getElementById('print-cost-center').textContent = ccLabel;
-      document.getElementById('print-po-date').textContent = document.getElementById('po-date').value || '-';
-      document.getElementById('print-due-date').textContent = document.getElementById('due-date').value || '-';
-      document.getElementById('print-generated-at').textContent = new Date().toLocaleString('id-ID', {
-        dateStyle: 'medium',
-        timeStyle: 'short'
-      });
-    };
-
-    const addLogEntry = ({ poNumber, role, action, note, amount = 0, isApproved = false }) => {
-      const entry = {
-        id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-        time: new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }),
-        poNumber,
-        role,
-        action,
-        note: note || '-',
-        amount,
-        isApproved
-      };
-      logList.unshift(entry);
-      saveData(STORAGE_KEYS.LOGS, logList);
-      renderLogHistory();
-    };
-
-    const setStatusBadge = (status) => {
-      currentStatus = status;
-      const badge = document.getElementById('po-status-badge');
-      if (status === 'Approved') {
-        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
-        badge.textContent = 'Approved';
-      } else if (status === 'Revisi') {
-        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800';
-        badge.textContent = 'Revisi';
-      } else if (status === 'Submitted') {
-        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
-        badge.textContent = 'Submitted';
-      } else {
-        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700';
-        badge.textContent = 'Draft';
-      }
-      syncActionButtonsState();
-      syncPrintPreview();
-    };
-
-    const addItemRow = (desc = '', qty = 1, price = 0, ppn = 0.11, pph = 0) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td class="py-2 pr-2">
-          <input type="text" class="item-desc w-full rounded border-slate-300 border px-2.5 py-1.5 text-sm" placeholder="Deskripsi barang/jasa" value="${desc}" />
-        </td>
-        <td class="py-2 px-2">
-          <input type="number" min="1" step="1" class="item-qty w-full rounded border-slate-300 border px-2 py-1.5 text-sm text-right" value="${qty}" />
-        </td>
-        <td class="py-2 px-2">
-          <input type="number" min="0" step="1000" class="item-price w-full rounded border-slate-300 border px-2 py-1.5 text-sm text-right" value="${price}" />
-        </td>
-        <td class="py-2 px-2">
-          <select class="item-ppn w-full rounded border-slate-300 border px-2 py-1.5 text-xs bg-white">
-            <option value="0.11" ${Number(ppn) === 0.11 ? 'selected' : ''}>PPN 11%</option>
-            <option value="0.011" ${Number(ppn) === 0.011 ? 'selected' : ''}>PPN 1,1%</option>
-            <option value="0" ${Number(ppn) === 0 ? 'selected' : ''}>Non-PPN (0%)</option>
-          </select>
-        </td>
-        <td class="py-2 px-2">
-          <select class="item-pph w-full rounded border-slate-300 border px-2 py-1.5 text-xs bg-white">
-            <option value="0" ${Number(pph) === 0 ? 'selected' : ''}>Tanpa PPh (0%)</option>
-            <option value="0.02" ${Number(pph) === 0.02 ? 'selected' : ''}>PPh 23 Jasa/Sewa (2%)</option>
-            <option value="0.10" ${Number(pph) === 0.10 ? 'selected' : ''}>PPh 4(2) Sewa (10%)</option>
-            <option value="0.015" ${Number(pph) === 0.015 ? 'selected' : ''}>PPh 23 Lainnya (1,5%)</option>
-          </select>
-        </td>
-        <td class="py-2 pl-2 text-right font-medium text-slate-900 item-subtotal whitespace-nowrap">Rp 0</td>
-        <td class="py-2 pl-2 text-right no-print">
-          <button type="button" class="remove-item text-slate-400 hover:text-rose-600 font-bold px-1">×</button>
-        </td>
-      `;
-      tr.querySelectorAll('input, select').forEach((el) => {
-        el.addEventListener('input', () => {
-          clearValidationMsg();
-          calculateAndUpdateBudget();
-        });
-        el.addEventListener('change', () => {
-          clearValidationMsg();
-          calculateAndUpdateBudget();
-        });
-      });
-      tr.querySelector('.remove-item').addEventListener('click', () => {
-        if (tbody.children.length > 1) {
-          tr.remove();
-          calculateAndUpdateBudget();
+      for (const h of hues) {
+        for (const [l, s] of tones) {
+          if (colors.length < 72) {
+            colors.push(hslToHex(h, s, l));
+          }
         }
+      }
+      return colors.slice(0, 72);
+    }
+
+    function hslToHex(h, s, l) {
+      s /= 100;
+      l /= 100;
+      const k = n => (n + h / 30) % 12;
+      const a = s * Math.min(l, 1 - l);
+      const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      const toHex = x => Math.round(x * 255).toString(16).padStart(2, "0");
+      return `#${toHex(f(0))}${toHex(f(8))}${toHex(f(4))}`;
+    }
+
+    function buildPalette() {
+      const colors = generate72Colors();
+      paletteGrid.innerHTML = "";
+      colors.forEach((hex, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch" + (idx === 0 ? " selected" : "");
+        btn.style.background = hex;
+        btn.title = `Warna ${idx + 1}: ${hex}`;
+        btn.addEventListener("click", () => selectColor(hex, btn));
+        paletteGrid.appendChild(btn);
       });
-      tbody.appendChild(tr);
-      calculateAndUpdateBudget();
-    };
+      selectColor("#ef4444", null);
+    }
 
-    const getFormTotals = () => {
-      let dpp = 0, ppn = 0, pph = 0;
-      const items = [];
-      tbody.querySelectorAll('tr').forEach((tr) => {
-        const desc = tr.querySelector('.item-desc').value.trim();
-        const qty = parseFloat(tr.querySelector('.item-qty').value) || 0;
-        const price = parseFloat(tr.querySelector('.item-price').value) || 0;
-        const ppnRate = parseFloat(tr.querySelector('.item-ppn').value) || 0;
-        const pphRate = parseFloat(tr.querySelector('.item-pph').value) || 0;
+    function selectColor(hex, btnEl) {
+      currentColor = hex.toLowerCase();
+      activeDot.style.background = currentColor;
+      activeHex.textContent = currentColor.toUpperCase();
+      customColor.value = currentColor;
+      document.querySelectorAll(".swatch").forEach(el => el.classList.remove("selected"));
+      if (btnEl) btnEl.classList.add("selected");
+      if (currentTool === "eraser") setTool("fill");
+    }
 
-        const lineDpp = qty * price;
-        const linePpn = Math.round(lineDpp * ppnRate);
-        const linePph = Math.round(lineDpp * pphRate);
-        const lineNet = lineDpp + linePpn - linePph;
-
-        tr.querySelector('.item-subtotal').textContent = formatIDR(lineNet);
-        dpp += lineDpp;
-        ppn += linePpn;
-        pph += linePph;
-        items.push({ desc, qty, price, ppnRate, pphRate, lineNet });
+    function setTool(tool) {
+      currentTool = tool;
+      Object.entries(toolButtons).forEach(([key, btn]) => {
+        btn.classList.toggle("active", key === tool);
       });
-      return { dpp, ppn, pph, net: dpp + ppn - pph, items };
-    };
+    }
 
-    const validatePoForSubmit = (totals) => {
-      const vendor = document.getElementById('vendor-name').value.trim();
-      const poDate = document.getElementById('po-date').value;
-      const dueDate = document.getElementById('due-date').value;
+    function getSVGOutline(type) {
+      const baseHead = `
+        <circle cx="480" cy="215" r="78" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+        <circle cx="452" cy="205" r="9" fill="#111827"/>
+        <circle cx="508" cy="205" r="9" fill="#111827"/>
+        <path d="M452 245 Q480 272 508 245" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+      `;
 
-      if (!vendor) return 'Nama Vendor / Pemasok wajib diisi sebelum Submit PO.';
-      if (!poDate || !dueDate) return 'Tanggal PO dan Jatuh Tempo wajib diisi.';
-      if (dueDate < poDate) return 'Jatuh Tempo tidak boleh lebih awal dari Tanggal PO.';
-
-      const validItems = totals.items.filter((it) => it.desc && it.qty > 0 && it.price > 0);
-      if (validItems.length === 0) {
-        return 'Minimal isi 1 item dengan Deskripsi, Qty (> 0), dan Harga Satuan (> 0).';
-      }
-      return '';
-    };
-
-    const getUsedBudgetByCC = (ccCode, excludePoNumber = null) =>
-      poList
-        .filter((p) => p.costCenter === ccCode && p.status === 'Approved' && p.poNumber !== excludePoNumber)
-        .reduce((acc, p) => acc + p.net, 0);
-
-    const calculateAndUpdateBudget = () => {
-      const { dpp, ppn, pph, net } = getFormTotals();
-      document.getElementById('sum-dpp').textContent = formatIDR(dpp);
-      document.getElementById('sum-ppn').textContent = formatIDR(ppn);
-      document.getElementById('sum-pph').textContent = formatIDR(pph);
-      document.getElementById('sum-net').textContent = formatIDR(net);
-      document.getElementById('sum-due-date').textContent = document.getElementById('due-date').value || '-';
-
-      const ccCode = document.getElementById('cost-center').value;
-      const ccInfo = COST_CENTERS[ccCode] || { limit: 0 };
-      const poNumber = document.getElementById('po-number').textContent;
-      const used = getUsedBudgetByCC(ccCode, poNumber);
-      const projectedUsed = used + net;
-      const remaining = ccInfo.limit - projectedUsed;
-      const pct = ccInfo.limit > 0 ? Math.min(100, Math.round((projectedUsed / ccInfo.limit) * 100)) : 0;
-
-      document.getElementById('budget-limit-val').textContent = formatIDR(ccInfo.limit);
-      document.getElementById('budget-used-val').textContent = formatIDR(used);
-      document.getElementById('budget-remaining-val').textContent = formatIDR(remaining);
-
-      const bar = document.getElementById('budget-bar');
-      const warn = document.getElementById('budget-warning');
-      const statusTxt = document.getElementById('budget-status-text');
-
-      bar.style.width = `${pct}%`;
-      if (remaining < 0) {
-        bar.className = 'h-2 bg-rose-600 transition-all duration-300';
-        statusTxt.className = 'font-semibold text-rose-700';
-        statusTxt.textContent = `Melebihi Limit (${pct}%)`;
-        warn.classList.remove('hidden');
-      } else if (pct >= 80) {
-        bar.className = 'h-2 bg-amber-500 transition-all duration-300';
-        statusTxt.className = 'font-semibold text-amber-700';
-        statusTxt.textContent = `Hampir Penuh (${pct}%)`;
-        warn.classList.add('hidden');
-      } else {
-        bar.className = 'h-2 bg-emerald-600 transition-all duration-300';
-        statusTxt.className = 'font-semibold text-emerald-700';
-        statusTxt.textContent = `Aman (${pct}%)`;
-        warn.classList.add('hidden');
-      }
-      syncPrintPreview();
-    };
-
-    const collectPoPayload = (status) => {
-      const totals = getFormTotals();
-      return {
-        poNumber: document.getElementById('po-number').textContent,
-        vendor: document.getElementById('vendor-name').value.trim() || 'Vendor Tanpa Nama',
-        npwp: document.getElementById('vendor-npwp').value.trim(),
-        costCenter: document.getElementById('cost-center').value,
-        poDate: document.getElementById('po-date').value,
-        dueDate: document.getElementById('due-date').value,
-        notes: document.getElementById('po-notes').value.trim(),
-        items: totals.items,
-        dpp: totals.dpp,
-        ppn: totals.ppn,
-        pph: totals.pph,
-        net: totals.net,
-        status,
-        submittedOnce: currentSubmittedOnce,
-        hasSubmitted: hasSubmittedCurrentPo,
-        approvedOnce: currentApprovedOnce,
-        submittedNote: currentSubmittedNote,
-        updatedAt: new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })
-      };
-    };
-
-    const upsertPo = (poObj) => {
-      const idx = poList.findIndex((p) => p.poNumber === poObj.poNumber);
-      if (idx >= 0) {
-        poList[idx] = poObj;
-      } else {
-        poList.unshift(poObj);
-        seqNum += 1;
-        saveData(STORAGE_KEYS.SEQ, seqNum);
-      }
-      saveData(STORAGE_KEYS.POS, poList);
-      renderPoHistory();
-      calculateAndUpdateBudget();
-    };
-
-    const loadPoToForm = (poObj) => {
-      clearValidationMsg();
-      document.getElementById('po-number').textContent = poObj.poNumber;
-      document.getElementById('vendor-name').value = poObj.vendor || '';
-      document.getElementById('vendor-npwp').value = poObj.npwp || '';
-      document.getElementById('cost-center').value = poObj.costCenter || 'CC-101-IT';
-      document.getElementById('po-date').value = poObj.poDate || '2026-11-19';
-      document.getElementById('top-days').value = 'custom';
-      document.getElementById('due-date').value = poObj.dueDate || '2026-12-19';
-      document.getElementById('po-notes').value = poObj.notes || '';
-      document.getElementById('action-note').value = '';
-
-      currentApprovedOnce = Boolean(poObj.approvedOnce || poObj.status === 'Approved');
-      currentSubmittedOnce = Boolean(
-        poObj.submittedOnce ||
-        poObj.hasSubmitted ||
-        ['Submitted', 'Approved', 'Revisi'].includes(poObj.status)
-      );
-      hasSubmittedCurrentPo = Boolean(
-        !currentApprovedOnce && poObj.status !== 'Revisi' && (poObj.hasSubmitted || poObj.status === 'Submitted')
-      );
-      currentSubmittedNote = poObj.submittedNote || '';
-      setStatusBadge(poObj.status || 'Draft');
-
-      tbody.innerHTML = '';
-      if (Array.isArray(poObj.items) && poObj.items.length > 0) {
-        poObj.items.forEach((it) => addItemRow(it.desc, it.qty, it.price, it.ppnRate, it.pphRate));
-      } else {
-        addItemRow();
-      }
-      calculateAndUpdateBudget();
-    };
-
-    const resetNewPo = () => {
-      clearValidationMsg();
-      document.getElementById('po-number').textContent = generatePoNumber();
-      document.getElementById('vendor-name').value = '';
-      document.getElementById('vendor-npwp').value = '';
-      document.getElementById('po-notes').value = '';
-      document.getElementById('action-note').value = '';
-      document.getElementById('top-days').value = '30';
-      currentSubmittedOnce = false;
-      hasSubmittedCurrentPo = false;
-      currentApprovedOnce = false;
-      currentSubmittedNote = '';
-      setStatusBadge('Draft');
-      tbody.innerHTML = '';
-      addItemRow('', 1, 0, 0.11, 0);
-      applyDueDateFromTop();
-    };
-
-    const resetAllData = () => {
-      localStorage.removeItem(STORAGE_KEYS.POS);
-      localStorage.removeItem(STORAGE_KEYS.LOGS);
-      localStorage.removeItem(STORAGE_KEYS.SEQ);
-      poList = [];
-      logList = [];
-      seqNum = 101;
-      document.getElementById('search-po').value = '';
-      document.getElementById('search-log').value = '';
-      resetNewPo();
-      renderPoHistory();
-      renderLogHistory();
-    };
-
-    const renderPoHistory = () => {
-      const q = (document.getElementById('search-po').value || '').toLowerCase().trim();
-      const histTbody = document.getElementById('po-history-tbody');
-      const filtered = poList.filter((p) => {
-        if (!q) return true;
-        return (
-          p.poNumber.toLowerCase().includes(q) ||
-          (p.vendor || '').toLowerCase().includes(q) ||
-          (p.costCenter || '').toLowerCase().includes(q) ||
-          (p.status || '').toLowerCase().includes(q) ||
-          (p.dueDate || '').toLowerCase().includes(q)
-        );
-      });
-
-      if (filtered.length === 0) {
-        histTbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-400">Belum ada histori PO yang cocok.</td></tr>`;
-        return;
-      }
-
-      histTbody.innerHTML = filtered
-        .map((p) => {
-          const pill =
-            p.status === 'Approved'
-              ? 'bg-emerald-100 text-emerald-800'
-              : p.status === 'Revisi'
-              ? 'bg-rose-100 text-rose-800'
-              : p.status === 'Submitted'
-              ? 'bg-amber-100 text-amber-800'
-              : 'bg-slate-100 text-slate-700';
-          return `
-            <tr class="hover:bg-slate-50 cursor-pointer" data-po="${p.poNumber}">
-              <td class="py-2.5 pr-2">
-                <div class="font-mono font-semibold text-indigo-700">${p.poNumber}</div>
-                <div class="text-slate-700 truncate max-w-[150px]">${p.vendor}</div>
-              </td>
-              <td class="py-2.5 px-2 text-slate-600">${p.costCenter}</td>
-              <td class="py-2.5 px-2 text-slate-600 whitespace-nowrap">${p.dueDate || '-'}</td>
-              <td class="py-2.5 px-2 text-right font-semibold text-slate-900 whitespace-nowrap">${formatIDR(p.net)}</td>
-              <td class="py-2.5 pl-2">
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${pill}">${p.status}</span>
-              </td>
-            </tr>
-          `;
-        })
-        .join('');
-
-      histTbody.querySelectorAll('tr[data-po]').forEach((row) => {
-        row.addEventListener('click', () => {
-          const found = poList.find((x) => x.poNumber === row.dataset.po);
-          if (found) loadPoToForm(found);
-        });
-      });
-    };
-
-    const renderLogHistory = () => {
-      const q = (document.getElementById('search-log').value || '').toLowerCase().trim();
-      const listEl = document.getElementById('log-history-list');
-      const filtered = logList.filter((l) => {
-        if (!q) return true;
-        return (
-          (l.poNumber || '').toLowerCase().includes(q) ||
-          (l.role || '').toLowerCase().includes(q) ||
-          (l.action || '').toLowerCase().includes(q) ||
-          (l.note || '').toLowerCase().includes(q)
-        );
-      });
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<li class="py-4 text-center text-slate-400">Belum ada log yang cocok.</li>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered
-        .map(
-          (l) => `
-          <li class="py-2.5 flex flex-col gap-0.5">
-            <div class="flex flex-wrap items-center justify-between gap-1">
-              <span class="font-semibold text-slate-900">
-                ${l.isApproved ? '✅ [LOG DISETUJUI]' : '📝 [LOG]'} <span class="font-mono text-indigo-700">${l.poNumber}</span> — ${l.action}
-              </span>
-              <span class="text-[11px] text-slate-400 font-mono">${l.time}</span>
-            </div>
-            <div class="text-slate-600">
-              Peran: <strong>${l.role}</strong> · Total: <strong>${formatIDR(l.amount)}</strong> · Catatan: <em>${l.note}</em>
-            </div>
-          </li>
+      const heroMap = {
+        captain: `
+          <path d="M350 300 Q480 275 610 300 L665 565 L575 565 L555 430 L405 430 L385 565 L295 565 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <path d="M415 305 L480 390 L545 305" fill="#ffffff" stroke="#111827" stroke-width="7"/>
+          <polygon points="480,322 492,348 520,350 498,368 505,396 480,380 455,396 462,368 440,350 468,348" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+          <rect x="395" y="430" width="170" height="34" fill="#ffffff" stroke="#111827" stroke-width="7"/>
+          <rect x="385" y="565" width="76" height="125" rx="14" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <rect x="499" y="565" width="76" height="125" rx="14" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <circle cx="695" cy="435" r="88" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <circle cx="695" cy="435" r="62" fill="#ffffff" stroke="#111827" stroke-width="7"/>
+          <circle cx="695" cy="435" r="34" fill="#ffffff" stroke="#111827" stroke-width="7"/>
+          <polygon points="695,408 704,427 725,429 709,443 714,464 695,453 676,464 681,443 665,429 686,427" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+          ${baseHead}
+          <path d="M402 188 L558 188" stroke="#111827" stroke-width="8"/>
+          <polygon points="480,142 490,164 514,166 496,181 502,204 480,191 458,204 464,181 446,166 470,164" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+        `,
+        flash: `
+          <path d="M365 305 L595 305 L635 535 L550 535 L532 435 L428 435 L410 535 L325 535 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <polygon points="492,322 452,382 486,382 468,432 528,368 494,368" fill="#ffffff" stroke="#111827" stroke-width="7"/>
+          <path d="M398 535 L465 535 L430 695 L350 695 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <path d="M495 535 L562 535 L625 695 L540 695 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          ${baseHead}
+          <path d="M404 195 L446 150 L432 195 Z" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+          <path d="M556 195 L514 150 L528 195 Z" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+          <path d="M180 370 L320 370 M140 450 L300 450 M650 385 L810 385" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
+        `,
+        robo: `
+          <rect x="466" y="88" width="28" height="44" rx="8" fill="#ffffff" stroke="#111827" stroke-width="7"/>
+          <circle cx="480" cy="80" r="16" fill="#ffffff" stroke="#111827" stroke-width="7"/>
+          <rect x="385" y="132" width="190" height="145" rx="26" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <rect x="415" y="170" width="52" height="32" rx="10" fill="#ffffff" stroke="#111827" stroke-width="7"/>
+          <rect x="493" y="170" width="52" height="32" rx="10" fill="#ffffff" stroke="#111827" stroke-width="7"/>
+          <rect x="430" y="228" width="100" height="24" rx="8" fill="#ffffff" stroke="#111827" stroke-width="7"/>
+          <rect x="335" y="295" width="290" height="235" rx="24" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <polygon points="480,335 538,405 480,475 422,405" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <rect x="235" y="315" width="82" height="185" rx="20" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <rect x="643" y="315" width="82" height="185" rx="20" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <rect x="372" y="530" width="88" height="165" rx="18" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <rect x="500" y="530" width="88" height="165" rx="18" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+        `,
+        nova: `
+          <path d="M480 285 L210 190 L285 375 L180 465 L370 475 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <path d="M480 285 L750 190 L675 375 L780 465 L590 475 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <path d="M375 305 L585 305 L560 555 L400 555 Z" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <circle cx="480" cy="410" r="46" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <rect x="408" y="555" width="62" height="140" rx="14" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          <rect x="490" y="555" width="62" height="140" rx="14" fill="#ffffff" stroke="#111827" stroke-width="8"/>
+          ${baseHead}
+          <path d="M412 182 Q480 125 548 182" fill="none" stroke="#111827" stroke-width="8"/>
         `
-        )
-        .join('');
-    };
+      };
 
-    // Submit PO: hanya 1 kali per PO
-    btnSubmit.addEventListener('click', () => {
-      if (currentStatus === 'Approved' || currentApprovedOnce || currentSubmittedOnce) {
-        showValidationMsg('PO ini sudah pernah di-Submit (maksimal 1 kali per PO).');
-        syncActionButtonsState();
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
+          <rect width="${WIDTH}" height="${HEIGHT}" fill="#ffffff"/>
+          ${heroMap[type] || heroMap.captain}
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function loadCharacter(type) {
+      customUploadedOutline = null;
+      const img = new Image();
+      img.onload = () => {
+        clearPaintLayer();
+        outlineCtx.clearRect(0, 0, WIDTH, HEIGHT);
+        outlineCtx.drawImage(img, 0, 0, WIDTH, HEIGHT);
+        resetHistory();
+      };
+      img.src = getSVGOutline(type);
+    }
+
+    function clearPaintLayer() {
+      paintCtx.fillStyle = "#ffffff";
+      paintCtx.fillRect(0, 0, WIDTH, HEIGHT);
+    }
+
+    function resetHistory() {
+      undoStack.length = 0;
+      redoStack.length = 0;
+      pushUndoSnapshot();
+    }
+
+    function pushUndoSnapshot() {
+      const snap = paintCtx.getImageData(0, 0, WIDTH, HEIGHT);
+      undoStack.push(snap);
+      if (undoStack.length > MAX_HISTORY) undoStack.shift();
+      redoStack.length = 0;
+    }
+
+    function undo() {
+      if (undoStack.length <= 1) return;
+      const current = undoStack.pop();
+      redoStack.push(current);
+      const prev = undoStack[undoStack.length - 1];
+      paintCtx.putImageData(prev, 0, 0);
+    }
+
+    function redo() {
+      if (redoStack.length === 0) return;
+      const next = redoStack.pop();
+      undoStack.push(next);
+      paintCtx.putImageData(next, 0, 0);
+    }
+
+    function canvasPoint(e) {
+      const rect = paintCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: Math.floor(((clientX - rect.left) / rect.width) * WIDTH),
+        y: Math.floor(((clientY - rect.top) / rect.height) * HEIGHT)
+      };
+    }
+
+    function hexToRgba(hex) {
+      const clean = hex.replace("#", "");
+      return [
+        parseInt(clean.slice(0, 2), 16),
+        parseInt(clean.slice(2, 4), 16),
+        parseInt(clean.slice(4, 6), 16),
+        255
+      ];
+    }
+
+    // Flood Fill menggabungkan batas garis (outline) agar warna tidak bocor ke luar
+    function floodFill(startX, startY, fillHex) {
+      if (startX < 0 || startX >= WIDTH || startY < 0 || startY >= HEIGHT) return;
+
+      const paintData = paintCtx.getImageData(0, 0, WIDTH, HEIGHT);
+      const outlineData = outlineCtx.getImageData(0, 0, WIDTH, HEIGHT);
+      const data = paintData.data;
+      const oData = outlineData.data;
+
+      const startIdx = (startY * WIDTH + startX) * 4;
+      const targetR = data[startIdx];
+      const targetG = data[startIdx + 1];
+      const targetB = data[startIdx + 2];
+
+      const [fillR, fillG, fillB] = hexToRgba(fillHex);
+      if (targetR === fillR && targetG === fillG && targetB === fillB) return;
+
+      const visited = new Uint8Array(WIDTH * HEIGHT);
+      const stack = [startX, startY];
+
+      const isBoundary = idx => oData[idx + 3] > 140 && (oData[idx] + oData[idx + 1] + oData[idx + 2]) < 240;
+
+      while (stack.length > 0) {
+        const y = stack.pop();
+        const x = stack.pop();
+        if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT) continue;
+
+        const pIdx = y * WIDTH + x;
+        if (visited[pIdx]) continue;
+        visited[pIdx] = 1;
+
+        const idx = pIdx * 4;
+        if (isBoundary(idx)) continue;
+
+        const matchesTarget =
+          Math.abs(data[idx] - targetR) <= 28 &&
+          Math.abs(data[idx + 1] - targetG) <= 28 &&
+          Math.abs(data[idx + 2] - targetB) <= 28;
+
+        if (!matchesTarget) continue;
+
+        data[idx] = fillR;
+        data[idx + 1] = fillG;
+        data[idx + 2] = fillB;
+        data[idx + 3] = 255;
+
+        stack.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
+      }
+
+      paintCtx.putImageData(paintData, 0, 0);
+      pushUndoSnapshot();
+    }
+
+    function drawStroke(from, to) {
+      paintCtx.save();
+      paintCtx.lineCap = "round";
+      paintCtx.lineJoin = "round";
+      paintCtx.lineWidth = Number(brushSizeInput.value);
+      paintCtx.strokeStyle = currentTool === "eraser" ? "#ffffff" : currentColor;
+      paintCtx.beginPath();
+      paintCtx.moveTo(from.x, from.y);
+      paintCtx.lineTo(to.x, to.y);
+      paintCtx.stroke();
+      paintCtx.restore();
+    }
+
+    function onPointerDown(e) {
+      e.preventDefault();
+      const pt = canvasPoint(e);
+      if (currentTool === "fill") {
+        floodFill(pt.x, pt.y, currentColor);
         return;
       }
-      const totals = getFormTotals();
-      const errMsg = validatePoForSubmit(totals);
-      if (errMsg) {
-        showValidationMsg(errMsg);
-        return;
-      }
-      clearValidationMsg();
+      isDrawing = true;
+      lastPt = pt;
+      drawStroke(pt, pt);
+    }
 
-      const inputNote = document.getElementById('action-note').value.trim();
-      if (inputNote) {
-        currentSubmittedNote = inputNote;
-      }
-      currentSubmittedOnce = true;
-      hasSubmittedCurrentPo = true;
-      const poObj = collectPoPayload('Submitted');
-      setStatusBadge('Submitted');
-      upsertPo(poObj);
-      addLogEntry({
-        poNumber: poObj.poNumber,
-        role: 'Admin',
-        action: 'Submit PO',
-        note: inputNote || currentSubmittedNote,
-        amount: poObj.net,
-        isApproved: false
-      });
-      document.getElementById('action-note').value = '';
-    });
+    function onPointerMove(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pt = canvasPoint(e);
+      drawStroke(lastPt, pt);
+      lastPt = pt;
+    }
 
-    // Supervisor Approve -> hanya 1x per PO setelah Submit
-    btnApprove.addEventListener('click', () => {
-      if (!hasSubmittedCurrentPo || currentApprovedOnce || currentStatus === 'Approved') {
-        syncActionButtonsState();
-        return;
-      }
-      const inputNote = document.getElementById('action-note').value.trim();
-      const combinedNote =
-        currentSubmittedNote && inputNote
-          ? `${currentSubmittedNote} | Approve: ${inputNote}`
-          : inputNote || currentSubmittedNote;
+    function onPointerUp() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      lastPt = null;
+      pushUndoSnapshot();
+    }
 
-      currentApprovedOnce = true;
-      const poObj = collectPoPayload('Approved');
-      setStatusBadge('Approved');
-      upsertPo(poObj);
-      addLogEntry({
-        poNumber: poObj.poNumber,
-        role: 'Supervisor',
-        action: 'Approve PO',
-        note: combinedNote,
-        amount: poObj.net,
-        isApproved: true
-      });
-      document.getElementById('action-note').value = '';
-    });
+    function saveMergedPNG() {
+      const out = document.createElement("canvas");
+      out.width = WIDTH;
+      out.height = HEIGHT;
+      const ctx = out.getContext("2d");
+      ctx.drawImage(paintCanvas, 0, 0);
+      ctx.drawImage(outlineCanvas, 0, 0);
 
-    // Supervisor Revisi -> tetap menjaga currentSubmittedOnce = true agar tidak bisa submit ulang
-    btnRevise.addEventListener('click', () => {
-      if (!hasSubmittedCurrentPo || currentStatus === 'Approved' || currentApprovedOnce) {
-        syncActionButtonsState();
-        return;
-      }
-      const inputNote = document.getElementById('action-note').value.trim();
-      hasSubmittedCurrentPo = false;
-      const poObj = collectPoPayload('Revisi');
-      setStatusBadge('Revisi');
-      upsertPo(poObj);
-      addLogEntry({
-        poNumber: poObj.poNumber,
-        role: 'Supervisor',
-        action: 'Revisi PO',
-        note: inputNote,
-        amount: poObj.net,
-        isApproved: false
-      });
-      document.getElementById('action-note').value = '';
+      const link = document.createElement("a");
+      link.download = `mewarnai-${characterSelect.value}.png`;
+      link.href = out.toDataURL("image/png");
+      link.click();
+    }
+
+    // Event listeners
+    paintCanvas.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("mousemove", onPointerMove);
+    window.addEventListener("mouseup", onPointerUp);
+
+    paintCanvas.addEventListener("touchstart", onPointerDown, { passive: false });
+    window.addEventListener("touchmove", onPointerMove, { passive: false });
+    window.addEventListener("touchend", onPointerUp);
+
+    toolButtons.fill.addEventListener("click", () => setTool("fill"));
+    toolButtons.brush.addEventListener("click", () => setTool("brush"));
+    toolButtons.eraser.addEventListener("click", () => setTool("eraser"));
+
+    customColor.addEventListener("input", e => selectColor(e.target.value, null));
+    characterSelect.addEventListener("change", e => loadCharacter(e.target.value));
+
+    uploadInput.addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          customUploadedOutline = img;
+          clearPaintLayer();
+          outlineCtx.clearRect(0, 0, WIDTH, HEIGHT);
+          const scale = Math.min(WIDTH / img.width, HEIGHT / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          outlineCtx.drawImage(img, (WIDTH - w) / 2, (HEIGHT - h) / 2, w, h);
+          resetHistory();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     });
 
-    document.getElementById('preset-item').addEventListener('change', (e) => {
-      const preset = ITEM_PRESETS[e.target.value];
-      if (!preset) return;
-      const firstRow = tbody.querySelector('tr');
-      const firstDesc = firstRow?.querySelector('.item-desc')?.value.trim();
-      const firstPrice = parseFloat(firstRow?.querySelector('.item-price')?.value) || 0;
-      if (tbody.children.length === 1 && !firstDesc && firstPrice === 0) {
-        tbody.innerHTML = '';
-      }
-      addItemRow(preset.desc, preset.qty, preset.price, preset.ppn, preset.pph);
-      e.target.value = '';
+    document.getElementById("undoBtn").addEventListener("click", undo);
+    document.getElementById("redoBtn").addEventListener("click", redo);
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      clearPaintLayer();
+      resetHistory();
     });
+    document.getElementById("saveBtn").addEventListener("click", saveMergedPNG);
 
-    document.getElementById('add-item-btn').addEventListener('click', () => addItemRow());
-    document.getElementById('cost-center').addEventListener('change', calculateAndUpdateBudget);
-    document.getElementById('po-date').addEventListener('change', () => {
-      applyDueDateFromTop();
-      syncPrintPreview();
-    });
-    document.getElementById('top-days').addEventListener('change', applyDueDateFromTop);
-    document.getElementById('due-date').addEventListener('change', () => {
-      document.getElementById('top-days').value = 'custom';
-      clearValidationMsg();
-      calculateAndUpdateBudget();
-    });
-    document.getElementById('vendor-name').addEventListener('input', () => {
-      clearValidationMsg();
-      syncPrintPreview();
-    });
-    document.getElementById('vendor-npwp').addEventListener('input', syncPrintPreview);
-    document.getElementById('btn-print-po').addEventListener('click', () => {
-      syncPrintPreview();
-      window.print();
-    });
-    window.addEventListener('beforeprint', syncPrintPreview);
-    document.getElementById('btn-new-po').addEventListener('click', resetNewPo);
-    document.getElementById('btn-reset-all').addEventListener('click', resetAllData);
-    document.getElementById('search-po').addEventListener('input', renderPoHistory);
-    document.getElementById('search-log').addEventListener('input', renderLogHistory);
-
-    // Inisialisasi awal
-    document.getElementById('po-number').textContent = generatePoNumber();
-    addItemRow('Layanan Cloud & Lisensi Software', 1, 18000000, 0.11, 0.02);
-    setStatusBadge('Draft');
-    renderPoHistory();
-    renderLogHistory();
-    calculateAndUpdateBudget();
+    // Inisialisasi
+    buildPalette();
+    loadCharacter(characterSelect.value);
   </script>
 </body>
 </html>
